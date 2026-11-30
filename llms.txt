@@ -1,28 +1,33 @@
 # Olympost
 
-> Olympost is a done-for-you AI video service. It generates short videos (Reels) for your product, edits them and posts them every day across a network of Instagram accounts that run on real phones. You fill in one brief; you do not shoot, edit, post, research competitors or manage accounts.
+> Olympost is a done-for-you AI video service. From 1,000 AI videos a month for your product, edited and posted every day on Instagram, TikTok and YouTube Shorts from accounts on real phones. Your part is one call: together we add your product to the software and choose the content you want. You do not shoot, edit, post or manage accounts.
 
 ## What it does
-- Generates short AI videos for your product (models include Seedance), in any language, 4–60 seconds.
-- Edits and posts them daily on Instagram accounts that run on real phones; TikTok and YouTube on request.
-- Checks every video against Meta policy before posting and learns from every published video.
+- Generates short AI videos for your product (Seedance 2.5 and other top video models), in any language.
+- Edits and posts them daily on Instagram, TikTok and YouTube Shorts from accounts on real phones.
+- Learns from every published video and makes the next ones better.
+- Every video belongs to the client and can be used anywhere: ads, website, the client's own accounts.
 - Replaces a blocked account right away; if a client leaves, the accounts are handed over to them.
-- Gives the client access to the software with every video and all stats.
+- Client dashboard with every video, post and number; tracking links show which videos bring sales.
 
-## How to start
-- Volume starts from 1,000 videos a month for your product. Price depends on volume and is set on the call.
-- After a 25-minute call we make 3 test videos for your brand, before you pay.
-- Launch in 3–7 days. Full refund within 14 days.
-- White-label: sell the software under your own brand, for a share of your sales or for a fixed fee.
+## Price
+- 1,000 videos a month: $2,000. Each extra 500 videos: +$500 (up to 5,000 on the site; more on request).
+- 3 months paid up front: 10% off the total.
+- Everything included: generation, editing, daily posting, accounts on real phones, replacements, dashboard.
+- 3 free videos for your brand before you pay. No minimum term. Full refund within 14 days.
+- Launch in 3–10 days after the call and payment.
 
 ## Who it is for
-E-commerce, clinics, iGaming, apps and games, agencies.
+E-commerce and DTC, apps and games, experts and info products, iGaming, agencies.
+
+## Software buyout
+The software can be bought outright and sold under your own brand. Price on a call.
 
 ## Contact
-- Book a call: https://olympost.co/#book
 - Telegram: https://t.me/lowerhop
 - WhatsApp: https://wa.me/971523307170
+- Form: https://olympost.co/#book
 
 ## Pages
-- [Home](https://olympost.co/): the service, examples, how we start, FAQ
-- [Partner program](https://olympost.co/partners/): referral payouts for introductions
+- [Home](https://olympost.co/): the service, examples, price calculator, FAQ
+- [Partner program](https://olympost.co/partners/): 20% of every payment from clients you introduce, for as long as they pay
