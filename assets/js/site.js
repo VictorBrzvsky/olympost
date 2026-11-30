@@ -275,8 +275,8 @@
   }
   var bk = $('#book-form');
   if (bk) wire(bk, function () {
-    var c = $('#bk-contact'), m = $('#bk-email'), pc = parseContact(c.value), em = m.value.trim();
-    return { check: [[c, !!pc], [m, isEmail(em)]],
+    var c = $('#bk-contact'), m = $('#bk-email'), pc = parseContact(c.value), em = m ? m.value.trim() : '';
+    return { check: m ? [[c, !!pc], [m, isEmail(em)]] : [[c, !!pc]],
       payload: { contact: pc || '', email: em, source: 'call', interest: interest || undefined, brand: $('#bk-brand').value.trim().slice(0, 120), referred: $('#bk-referred').value.trim().slice(0, 120) },
       done: function () { return STR[LANG].bookDone(pc); } };
   });
@@ -296,4 +296,11 @@
   });
 
   window.__olympost = { ref: function () { return REF; } };
+})();
+
+// v3: range slider fill (visual only)
+(function () {
+  var n = document.getElementById('calc-n'); if (!n) return;
+  function fill() { var p = (n.value - n.min) / (n.max - n.min) * 100; n.style.setProperty('--fill', p + '%'); }
+  n.addEventListener('input', fill); fill();
 })();
