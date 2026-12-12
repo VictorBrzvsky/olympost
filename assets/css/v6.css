@@ -330,3 +330,11 @@ form.lf label{font-size:14px;color:rgba(255,255,255,.6)}
 .offer+.safe{padding-top:0}
 #ot{hyphens:manual;-webkit-hyphens:manual}
 .hero h1 .h1s{display:block;color:var(--mut);font-size:.5em;letter-spacing:-.02em;margin-top:.35em}
+
+/* v7.3 fixes */
+.fin .ctas{justify-content:center}
+.giant{font-size:clamp(64px,17.5vw,300px);text-align:center;margin-left:-.04em}
+.ticks{gap:10px 22px}
+.steps b{min-height:2.3em;display:flex;align-items:flex-end}
+.fin>.wrap>p.giant{color:rgba(255,255,255,.07);max-width:none;margin:80px 0 0}
+.fin h2{max-width:18ch}
