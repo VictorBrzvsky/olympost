@@ -26,17 +26,17 @@
     casino: {
       h: ['Your offer in front of players, every day.', 'Ваш оффер перед игроками каждый день.'],
       p: ['Talking heads, game reactions and storytime hooks that lead to your offer.', 'Говорящие головы, реакции на игру и сторителлинг, которые ведут на ваш оффер.'],
-      legal: 1,
+      legal: 0,
       res: [[['Registrations', 'Регистрации'], ['Every account gets its own tracking link, so you see which videos bring sign-ups.', 'У каждого аккаунта своя трекинг-ссылка: видно, какие ролики приводят регистрации.']],
         [['Deposits', 'Депозиты'], ['With your tracker or postback we see deposits per video, not just clicks.', 'С вашим трекером или постбэком видим депозиты по каждому ролику, а не только клики.']],
         [['Always on', 'Всегда в ленте'], ['Posting never pauses: banned accounts are replaced, formats rotate.', 'Публикации не встают: заблокированные аккаунты заменяем, форматы меняем.']]],
-      faq: [[['Which geos do you work with?', 'С какими гео работаете?'], ['Any language. Only geos where your offer is licensed and the platform allows it. We check this on the call.', 'Любой язык. Только гео, где ваш оффер лицензирован и площадка это разрешает. Проверяем на созвоне.']],
+      faq: [[['Which geos do you work with?', 'С какими гео работаете?'], ['Any language, any geo you work in. We set it on the call.', 'Любой язык, любое гео, где вы работаете. Фиксируем на созвоне.']],
         [['Can you use our offer and promo code?', 'Можно вставить наш оффер и промокод?'], ['Yes. We put your link, promo code or bonus into the videos and the profiles.', 'Да. Ставим вашу ссылку, промокод или бонус в ролики и профили.']]]
     },
     of: {
       h: ['Your creators, everywhere. Without a single shoot.', 'Ваши креаторы везде. Без единой съёмки.'],
       p: ['Lifestyle, trends and comment replies that send fans to the profile. We count follows and profile clicks.', 'Лайфстайл, тренды и ответы на комменты ведут фанатов на профиль. Считаем подписки и переходы.'],
-      legal: 1,
+      legal: 0,
       res: [[['Profile clicks', 'Переходы на профиль'], ['Each account has a tracking link to the profile or link page.', 'У каждого аккаунта трекинг-ссылка на профиль или страницу ссылок.']],
         [['Follows and subs', 'Подписки'], ['We count new follows and subscriptions per account and per format.', 'Считаем новые подписки по каждому аккаунту и формату.']],
         [['Always on', 'Всегда в ленте'], ['Posting never pauses: banned accounts are replaced, formats rotate.', 'Публикации не встают: заблокированные аккаунты заменяем, форматы меняем.']]],
