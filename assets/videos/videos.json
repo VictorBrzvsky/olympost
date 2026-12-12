@@ -1,0 +1,19 @@
+[
+  {"niche":"casino","style":"ugc","file":"assets/videos/r1.mp4","poster":"assets/videos/r1.jpg","en":"Talking head","ru":"Говорящая голова","temp":true},
+  {"niche":"casino","style":"ugc","file":"assets/videos/g10.mp4","poster":"assets/videos/g10.jpg","en":"Walk and talk","ru":"Разговор на ходу","temp":true},
+  {"niche":"casino","style":"ugc","file":"assets/videos/r8.mp4","poster":"assets/videos/r8.jpg","en":"Reaction","ru":"Реакция","temp":true},
+  {"niche":"casino","style":"ugc","file":"assets/videos/g11.mp4","poster":"assets/videos/g11.jpg","en":"Story","ru":"История","temp":true},
+  {"niche":"casino","style":"ugc","file":"assets/videos/r2.mp4","poster":"assets/videos/r2.jpg","en":"Comment reply","ru":"Ответ на коммент","temp":true},
+
+  {"niche":"of","style":"ugc","file":"assets/videos/g04.mp4","poster":"assets/videos/g04.jpg","en":"Lifestyle","ru":"Лайфстайл","temp":true},
+  {"niche":"of","style":"ugc","file":"assets/videos/g05.mp4","poster":"assets/videos/g05.jpg","en":"Trend","ru":"Тренд","temp":true},
+  {"niche":"of","style":"ugc","file":"assets/videos/g06.mp4","poster":"assets/videos/g06.jpg","en":"On camera","ru":"В кадре","temp":true},
+  {"niche":"of","style":"ugc","file":"assets/videos/r3.mp4","poster":"assets/videos/r3.jpg","en":"Talking","ru":"Разговорный","temp":true},
+  {"niche":"of","style":"ugc","file":"assets/videos/g08.mp4","poster":"assets/videos/g08.jpg","en":"Street talk","ru":"Разговор на улице","temp":true},
+
+  {"niche":"ecom","style":"ugc","file":"assets/videos/g03.mp4","poster":"assets/videos/g03.jpg","en":"Product in hand","ru":"Товар в руке","temp":true},
+  {"niche":"ecom","style":"ugc","file":"assets/videos/g01.mp4","poster":"assets/videos/g01.jpg","en":"Unboxing","ru":"Распаковка","temp":true},
+  {"niche":"ecom","style":"ugc","file":"assets/videos/g02.mp4","poster":"assets/videos/g02.jpg","en":"Demo","ru":"Демонстрация","temp":true},
+  {"niche":"ecom","style":"ugc","file":"assets/videos/r4.mp4","poster":"assets/videos/r4.jpg","en":"Product talk","ru":"Разговор о товаре","temp":true},
+  {"niche":"ecom","style":"ugc","file":"assets/videos/g07.mp4","poster":"assets/videos/g07.jpg","en":"Talking head","ru":"Говорящая голова","temp":true}
+]
