@@ -1,0 +1,279 @@
+/* Olympost v6: language, hero feed, niche tabs, calculator, lead form. */
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var root = document.documentElement, body = document.body;
+  window.__o5 = 1;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lite = reduce || (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  if (lite) root.classList.add('lite');
+
+  /* ---------- niche content ---------- */
+  var LEGAL = ['18+. We work only where it is legal.', '18+. Работаем только там, где это законно.'];
+  var N = {
+    ecom: {
+      h: ['Your product in hand, in every feed.', 'Ваш товар в руках — в каждой ленте.'],
+      p: ['Product-in-hand videos, unboxings and talking demos, posted daily across the network.', 'Товар в руке, распаковки и разговорные демо — каждый день по всей сети.'],
+      res: [[['Sales by link', 'Продажи по ссылкам'], ['Each account has its own link, so you see sales per video.', 'У каждого аккаунта своя ссылка: продажи видны по каждому ролику.']],
+        [['Promo codes', 'Промокоды'], ['A unique code per account shows which videos sell.', 'Свой промокод на аккаунт показывает, какие ролики продают.']],
+        [['Always on', 'Всегда в ленте'], ['Posting never pauses: banned accounts are replaced, formats rotate.', 'Публикации не встают: заблокированные аккаунты заменяем, форматы меняем.']]],
+      faq: [[['Can we use the videos in ads?', 'Можно брать ролики в рекламу?'], ['Yes. All videos are yours: ads, your site, marketplaces.', 'Да. Все ролики ваши: реклама, сайт, маркетплейсы.']],
+        [['Do you need the product itself?', 'Нужен сам товар?'], ['Photos or a video of the product are enough. We add it to the software on the call.', 'Хватит фото или видео товара. Заносим его в софт на созвоне.']],
+        [['Many products at once?', 'Можно сразу много товаров?'], ['Yes. We split the volume across products on the call.', 'Да. Делим объём между товарами на созвоне.']]]
+    },
+    casino: {
+      h: ['Your offer in front of players, every day.', 'Ваш оффер перед игроками каждый день.'],
+      p: ['Talking heads, game reactions and storytime hooks that lead to your offer.', 'Говорящие головы, реакции на игру и сторителлинг, которые ведут на ваш оффер.'],
+      legal: 1,
+      res: [[['Registrations', 'Регистрации'], ['Every account gets its own tracking link, so you see which videos bring sign-ups.', 'У каждого аккаунта своя трекинг-ссылка: видно, какие ролики приводят регистрации.']],
+        [['Deposits', 'Депозиты'], ['With your tracker or postback we see deposits per video, not just clicks.', 'С вашим трекером или постбэком видим депозиты по каждому ролику, а не только клики.']],
+        [['Always on', 'Всегда в ленте'], ['Posting never pauses: banned accounts are replaced, formats rotate.', 'Публикации не встают: заблокированные аккаунты заменяем, форматы меняем.']]],
+      faq: [[['Which geos do you work with?', 'С какими гео работаете?'], ['Any language. Only geos where your offer is licensed and the platform allows it. We check this on the call.', 'Любой язык. Только гео, где ваш оффер лицензирован и площадка это разрешает. Проверяем на созвоне.']],
+        [['Can you use our offer and promo code?', 'Можно вставить наш оффер и промокод?'], ['Yes. We put your link, promo code or bonus into the videos and the profiles.', 'Да. Ставим вашу ссылку, промокод или бонус в ролики и профили.']]]
+    },
+    of: {
+      h: ['Your creators, everywhere. Without a single shoot.', 'Ваши креаторы везде. Без единой съёмки.'],
+      p: ['Lifestyle, trends and comment replies that send fans to the profile. We count follows and profile clicks.', 'Лайфстайл, тренды и ответы на комменты ведут фанатов на профиль. Считаем подписки и переходы.'],
+      legal: 1,
+      res: [[['Profile clicks', 'Переходы на профиль'], ['Each account has a tracking link to the profile or link page.', 'У каждого аккаунта трекинг-ссылка на профиль или страницу ссылок.']],
+        [['Follows and subs', 'Подписки'], ['We count new follows and subscriptions per account and per format.', 'Считаем новые подписки по каждому аккаунту и формату.']],
+        [['Always on', 'Всегда в ленте'], ['Posting never pauses: banned accounts are replaced, formats rotate.', 'Публикации не встают: заблокированные аккаунты заменяем, форматы меняем.']]],
+      faq: [[['Does the creator need to be on camera?', 'Креатору нужно сниматься?'], ['No. We build an AI character from photos, or make videos without a face.', 'Нет. Делаем AI-персонажа по фото или ролики без лица.']],
+        [['Is the content explicit?', 'Контент откровенный?'], ['No. Videos stay within platform rules and lead to the profile.', 'Нет. Ролики в рамках правил площадок и ведут на профиль.']],
+        [['Is the creator\'s consent needed?', 'Нужно согласие креатора?'], ['Yes. We build an AI character only with the creator\'s written OK.', 'Да. AI-персонажа делаем только с письменного согласия креатора.']]]
+    }
+  };
+  var ONAME = { ecom: ['Feed Takeover 30 for e-commerce brands', '«Захват ленты 30» для e-commerce брендов'], casino: ['Feed Takeover 30 for iGaming', '«Захват ленты 30» для iGaming'], of: ['Feed Takeover 30 for creator agencies', '«Захват ленты 30» для креаторов и агентств'] };
+  var NNAME = { ecom: ['E-commerce', 'E-commerce'], casino: ['iGaming', 'iGaming'], of: ['Creators', 'Креаторы'] };
+  var M = [];
+
+  /* ---------- language ---------- */
+  var ru = JSON.parse($('#i18n-ru').textContent), en = { t: {}, p: {}, title: document.title };
+  $$('[data-t]').forEach(function (e) { en.t[e.getAttribute('data-t')] = e.innerHTML; });
+  $$('[data-tp]').forEach(function (e) { en.p[e.getAttribute('data-tp')] = e.getAttribute('placeholder'); });
+  var L = 0;
+  function T(pair) { return pair[L] || pair[0]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function setLang(l, remember) {
+    L = l === 'ru' ? 1 : 0; root.lang = L ? 'ru' : 'en';
+    var d = L ? ru : en;
+    $$('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d.t[k] != null && e.innerHTML !== d.t[k]) e.innerHTML = d.t[k]; });
+    $$('[data-tp]').forEach(function (e) { var k = e.getAttribute('data-tp'); if (d.p[k] != null) e.setAttribute('placeholder', d.p[k]); });
+    document.title = d.title || en.title;
+    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === root.lang)); });
+    if (remember) store.set('o-lang', root.lang);
+    renderNiche(false); calc(); labelFeed();
+  }
+
+  /* ---------- state ---------- */
+  var q = new URLSearchParams(location.search);
+  var S = { n: N[q.get('niche')] ? q.get('niche') : 'ecom' };
+  function pushUrl() { try { var u = new URL(location.href); u.searchParams.set('niche', S.n); history.replaceState(null, '', u); } catch (e) {} }
+
+  /* ---------- videos: play only what is visible ---------- */
+  var vio = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: .35 }) : null;
+  function vid(m, cls) {
+    var lab = '<span data-l="' + esc(m.en) + '|' + esc(m.ru) + '">' + esc(T([m.en, m.ru])) + '</span>';
+    if (lite || !vio) return '<div class="tile ' + (cls || '') + '"><img src="' + m.poster + '" alt="" loading="lazy" decoding="async">' + lab + '</div>';
+    return '<div class="tile ' + (cls || '') + '"><video muted loop playsinline preload="none" poster="' + m.poster + '" data-src="' + m.file + '"></video>' + lab + '</div>';
+  }
+  function watch(scope) { if (vio) $$('video', scope).forEach(function (v) { vio.observe(v); }); }
+
+  /* ---------- hero phone: a feed that swipes ---------- */
+  var track = $('#track'), post = $('#post'), uic = $('#uic'), PL = [], cur = 0, timer = 0, heroOn = true;
+  var PLAT = [['ig', 'Instagram'], ['tt', 'TikTok'], ['yt', 'YouTube Shorts']];
+  function buildPhone() {
+    if (!M.length) return;
+    var by = {}; M.forEach(function (m) { (by[m.niche] = by[m.niche] || []).push(m); });
+    var keys = Object.keys(by); PL = [];
+    for (var i = 0; PL.length < M.length; i++) keys.forEach(function (k) { if (by[k][i]) PL.push(by[k][i]); });
+    track.innerHTML = PL.concat(PL[0]).map(function (m) { return '<div class="tile"><video muted playsinline preload="none" poster="' + m.poster + '" data-src="' + m.file + '"></video></div>'; }).join('');
+    show(0, false);
+  }
+  function vids() { return $$('video', track); }
+  function prep(i) { var v = vids()[i]; if (v && !v.src) v.src = v.dataset.src; return v; }
+  function show(i, anim) {
+    cur = i;
+    if (!anim) track.style.transition = 'none';
+    track.style.transform = 'translate3d(0,' + (-i * 100) + '%,0)';
+    if (!anim) { void track.offsetHeight; track.style.transition = ''; }
+    vids().forEach(function (v, k) { if (k !== i) v.pause(); });
+    var v = lite ? null : prep(i); if (!lite) prep(i + 1);
+    if (v) { try { v.currentTime = 0; } catch (e) {} var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    var m = PL[i % PL.length]; uic.textContent = T([m.en, m.ru]);
+    if (!anim && i === 0 && post.classList.contains('on')) return;
+    var pl = PLAT[i % 3];
+    post.classList.remove('on');
+    setTimeout(function () { post.setAttribute('data-p', pl[0]); $('#pp').textContent = pl[1]; post.classList.add('on'); }, anim ? 450 : 600);
+  }
+  var thumb = $('#thumb'), tap = $('#tap'), canAnim = !reduce && thumb && thumb.animate;
+  var SW = 1500, EASE = 'cubic-bezier(.45,0,.2,1)';
+  function swipe() {
+    thumb.animate([
+      { transform: 'none', offset: 0 },
+      { transform: 'translate(-3%,8%) rotate(-32deg)', offset: .22 },
+      { transform: 'translate(-5%,-12%) rotate(-38deg)', offset: .56 },
+      { transform: 'translate(0,-2%) rotate(-10deg)', offset: .8 },
+      { transform: 'none', offset: 1 }
+    ], { duration: SW, easing: EASE });
+    tap.animate([
+      { left: '62.2%', top: '42.2%', opacity: 0, transform: 'scale(.6)', offset: 0 },
+      { left: '62.2%', top: '42.2%', opacity: 0, transform: 'scale(.6)', offset: .2 },
+      { left: '62.2%', top: '42.2%', opacity: .9, transform: 'scale(1)', offset: .25 },
+      { left: '58.3%', top: '34%', opacity: .7, transform: 'scale(1)', offset: .56 },
+      { left: '58.3%', top: '34%', opacity: 0, transform: 'scale(1.4)', offset: .66 },
+      { left: '58.3%', top: '34%', opacity: 0, transform: 'scale(1.4)', offset: 1 }
+    ], { duration: SW, easing: 'linear' });
+  }
+  function next() {
+    if (!heroOn || document.hidden) return;
+    var n = cur + 1;
+    var go = function () {
+      track.style.transition = 'transform ' + (SW * .36 / 1000) + 's cubic-bezier(.3,.6,.2,1)';
+      show(n, !reduce);
+      if (n === PL.length) setTimeout(function () { show(0, false); }, SW * .4 + 80);
+    };
+    if (canAnim) { swipe(); setTimeout(go, SW * .22); } else go();
+  }
+  function startPhone() { clearInterval(timer); if (!reduce) timer = setInterval(next, 4200); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    heroOn = es[0].isIntersecting; var v = vids()[cur]; if (!v) return; if (heroOn && !lite) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+  }).observe($('#stage'));
+  function labelFeed() { if (PL.length) uic.textContent = T([PL[cur % PL.length].en, PL[cur % PL.length].ru]); }
+
+  /* ---------- niche tabs ---------- */
+  var nwrap = $('.nwrap'), reel = $('#reel');
+  function renderNiche(anim) {
+    var n = N[S.n];
+    body.setAttribute('data-niche', S.n);
+    var ot = $('#ot'); if (ot) ot.textContent = (L ? 'Что входит в ' : "What's in ") + T(ONAME[S.n]);
+    $$('[data-n]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.n === S.n)); });
+    var paint = function () {
+      $('#nh').textContent = T(n.h);
+      $('#np').textContent = T(n.p);
+      $('#nres').innerHTML = n.res.map(function (r) { return '<li><b>' + esc(T(r[0])) + '</b><span>' + esc(T(r[1])) + '</span></li>'; }).join('');
+      var lg = $('#nl'); lg.hidden = !n.legal; lg.textContent = n.legal ? T(LEGAL) : '';
+      var list = M.filter(function (m) { return m.niche === S.n; }).slice(0, 5);
+      reel.innerHTML = list.map(function (m) { return vid(m); }).join('');
+      watch(reel);
+      // niche FAQ: replace previous niche questions
+      $$('details[data-nq]').forEach(function (d) { d.remove(); });
+      var qs = $('#qs');
+      n.faq.forEach(function (f) {
+        var d = document.createElement('details'); d.setAttribute('data-nq', '');
+        d.innerHTML = '<summary>' + esc(T(f[0])) + '<span class="tag">' + esc(T(NNAME[S.n])) + '</span></summary><p>' + esc(T(f[1])) + '</p>';
+        qs.appendChild(d);
+      });
+    };
+    if (anim && !reduce) {
+      nwrap.classList.add('swap');
+      setTimeout(function () { paint(); requestAnimationFrame(function () { requestAnimationFrame(function () { nwrap.classList.remove('swap'); }); }); }, 380);
+    } else paint();
+  }
+  $$('[data-n]').forEach(function (b) {
+    b.addEventListener('click', function () { if (S.n === b.dataset.n) return; S.n = b.dataset.n; pushUrl(); renderNiche(true); });
+  });
+  $('.tabs').addEventListener('keydown', function (e) {
+    var tabs = $$('[data-n]'), i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var t = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; t.focus(); t.click();
+  });
+
+  /* ---------- calculator ---------- */
+  var cn = $('#cn'), term = 1, shown = 3600, raf = 0;
+  function fmt(x) { return L ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : x.toLocaleString('en-US'); }
+  function fill() { var k = (cn.value - cn.min) / (cn.max - cn.min) * 100; cn.style.background = 'linear-gradient(90deg,var(--ink) ' + k + '%,var(--bg2) ' + k + '%)'; }
+  function calc() {
+    var v = +cn.value, p = v * 3, total = term === 3 ? Math.round(p * .9) : p;
+    $('#cv').textContent = fmt(v);
+    $('#cu').textContent = term === 3 ? (L ? '/ месяц, оплата раз в 3 месяца' : '/ month, billed every 3 months') : (L ? '/ месяц' : '/ month');
+    $('#cday').textContent = L ? '≈ ' + Math.round(v / 30) + ' роликов в день' : '≈ ' + Math.round(v / 30) + ' videos a day';
+    var to = total, from = shown; cancelAnimationFrame(raf);
+    if (reduce) { shown = to; $('#cp').textContent = '$' + fmt(to); return; }
+    var t0 = performance.now();
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3);
+      shown = Math.round(from + (to - from) * e); $('#cp').textContent = '$' + fmt(shown);
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  cn.addEventListener('input', function () { calc(); fill(); });
+  $$('[data-term]').forEach(function (b) { b.addEventListener('click', function () { term = +b.dataset.term; $$('[data-term]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); calc(); }); });
+
+  /* ---------- scroll: header, mobile bar, feed tilt (eased) ---------- */
+  var top = $('#top'), mbar = $('#mbar'), hand = $('#hand'), hc = 0, tgt = 0, ticking = false;
+  function onScroll() {
+    var y = scrollY;
+    top.classList.toggle('s', y > 20);
+    mbar.classList.toggle('on', y > innerHeight * .8 && y < document.documentElement.scrollHeight - innerHeight * 1.6);
+    tgt = Math.min(1, y / (innerHeight * .9));
+    if (!ticking && !reduce) { ticking = true; requestAnimationFrame(tilt); }
+  }
+  function tilt() {
+    hc += (tgt - hc) * .09;
+    hand.style.setProperty('--hy', (-hc * 70).toFixed(1) + 'px');
+    hand.style.setProperty('--hr', (-3 + hc * 6).toFixed(2) + 'deg');
+    if (Math.abs(tgt - hc) > .001) requestAnimationFrame(tilt); else ticking = false;
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  var tiltEl = $('#tilt');
+  if (!lite && matchMedia('(hover:hover) and (pointer:fine)').matches) addEventListener('pointermove', function (e) {
+    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    tiltEl.style.transform = 'rotateY(' + (x * 16).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg) translate3d(' + (x * 12).toFixed(1) + 'px,' + (y * 8).toFixed(1) + 'px,0)';
+  }, { passive: true });
+
+  /* ---------- reveal ---------- */
+  if ('IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.rv').forEach(function (el, i) {
+      var sib = el.parentElement ? $$(':scope > .rv', el.parentElement).indexOf(el) : 0;
+      el.style.transitionDelay = Math.min(sib, 5) * 70 + 'ms';
+      rio.observe(el);
+    });
+  } else $$('.rv').forEach(function (el) { el.classList.add('in'); });
+
+  /* ---------- lead form ---------- */
+  var ENDPOINT = 'https://olympost-leads.victorpsycho7.workers.dev';
+  function parseContact(raw) {
+    var v = raw.trim().replace(/^(https?:\/\/)?(www\.)?(t|telegram)\.me\//i, '').replace(/[/?#].*$/, '');
+    var d = v.replace(/[\s().+-]/g, '');
+    if (/^\d{7,15}$/.test(d)) return '+' + d;
+    if (/^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v)) return '@' + v.replace(/^@/, '');
+    return null;
+  }
+  var form = $('#lead');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = $('#fc'), pc = parseContact(c.value), msg = $('#fmsg'), err = $('#fce');
+    c.setAttribute('aria-invalid', String(!pc)); err.hidden = !!pc;
+    if (!pc) { c.focus(); return; }
+    if ($('#fw').value) return;
+    var btn = $('button', form); btn.disabled = true; msg.textContent = '';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contact: pc, brand: $('#fb').value.trim().slice(0, 120), source: 'site', niche: S.n, lang: root.lang }) })
+      .then(function (x) { if (!x.ok) throw 0; })
+      .then(function () {
+        btn.disabled = false; form.reset();
+        if (window.gtag) gtag('event', 'generate_lead', { form_id: 'lead', niche: S.n });
+        msg.textContent = L ? 'Спасибо! Напишем вам на ' + pc + ' в течение 4 часов.' : 'Thanks! We will message you at ' + pc + ' within 4 hours.';
+      })
+      .catch(function () { btn.disabled = false; msg.textContent = L ? 'Не отправилось. Напишите нам в Telegram @lowerhop.' : 'Could not send. Message us on Telegram @lowerhop.'; });
+  });
+
+  /* ---------- boot ---------- */
+  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+  var navLang = (navigator.language || 'en').slice(0, 2).toLowerCase(), lp = q.get('lang');
+  var FALLBACK = ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'r1', 'r2', 'r3', 'r4', 'g07', 'g08'].map(function (id, i) {
+    return { niche: ['ecom', 'casino', 'of'][i % 3], style: 'ugc', file: 'assets/videos/' + id + '.mp4', poster: 'assets/videos/' + id + '.jpg', en: 'Example', ru: 'Пример' };
+  });
+  function boot(list) {
+    M = (Array.isArray(list) && list.length ? list : FALLBACK).filter(function (m) { return m.style !== 'ps2'; });
+    buildPhone(); startPhone();
+    setLang(/^(ru|en)$/.test(lp || '') ? lp : store.get('o-lang') || (/^(ru|uk|be|kk)$/.test(navLang) ? 'ru' : 'en'), false);
+    fill(); onScroll();
+  }
+  fetch('assets/videos/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function () { boot(FALLBACK); });
+})();
