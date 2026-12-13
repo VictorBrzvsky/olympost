@@ -23,9 +23,17 @@
 4. Videos go out every day.
 
 ## Who it is for
-- E-commerce and DTC brands: sales via tracking links and promo codes.
-- iGaming: registrations and deposits via tracking links or postback.
-- Creators and creator agencies: profile clicks and follows.
+- TikTok Shop sellers and affiliates: daily product videos that drive viewers to the shop and grow GMV.
+- E-commerce brands and marketplace sellers: external traffic to Shopify, Amazon, Wildberries, Ozon or your own site.
+- Traffic arbitrage and CPA teams: organic short-form traffic (UBT) at volume, tracking link or postback on every account.
+- Teams running account networks: mass posting from accounts on real phones (own phone farm or third-party).
+- Mobile apps and iGaming: installs, registrations and deposits per video.
+- Creators and creator agencies (OFM): fans sent to the profile, AI influencer and faceless videos.
+
+## Search terms people use for this
+AI UGC, AI UGC agency, TikTok Shop traffic, TikTok Shop affiliate videos, e-commerce traffic, Shopify traffic, marketplace traffic, organic TikTok traffic, traffic arbitrage, UBT traffic, account network, phone farm, mass posting, short-form video at scale.
+Chinese: TikTok小店, 短视频带货, TikTok Shop 引流, 跨境电商流量, 独立站引流, TikTok 矩阵, 矩阵号, 手机农场, 批量发布.
+Russian: УБТ трафик, трафик на TikTok Shop, трафик на маркетплейс, внешний трафик Wildberries, сетка аккаунтов, ферма телефонов, арбитраж трафика.
 
 ## Languages
 Site in English (default), Chinese (?lang=zh) and Russian (?lang=ru).
