@@ -47,22 +47,24 @@
   };
   var ONAME = { ecom: ['Feed Takeover 30 for e-commerce brands', '«Захват ленты 30» для e-commerce брендов'], casino: ['Feed Takeover 30 for iGaming', '«Захват ленты 30» для iGaming'], of: ['Feed Takeover 30 for creator agencies', '«Захват ленты 30» для креаторов и агентств'] };
   var NNAME = { ecom: ['E-commerce', 'E-commerce'], casino: ['iGaming', 'iGaming'], of: ['Creators', 'Креаторы'] };
+  var ZH = {"Your product in hand, in every feed.":"您的产品在手，出现在每个信息流。","Product-in-hand videos, unboxings and talking demos, posted daily across the network.":"手持产品、开箱和口播演示视频，每天在整个网络发布。","Sales by link":"按链接统计销量","Each account has its own link, so you see sales per video.":"每个账号有自己的链接，每条视频的销量都能看到。","Promo codes":"优惠码","A unique code per account shows which videos sell.":"每个账号一个专属优惠码，看出哪些视频在卖货。","Always on":"持续在线","Posting never pauses: banned accounts are replaced, formats rotate.":"发布从不停止：被封账号随时替换，格式不断轮换。","Can we use the videos in ads?":"视频可以用来投广告吗？","Yes. All videos are yours: ads, your site, marketplaces.":"可以。所有视频归您：广告、官网、电商平台都能用。","Do you need the product itself?":"需要寄实物吗？","Photos or a video of the product are enough. We add it to the software on the call.":"产品照片或视频就够了。我们在通话时录入系统。","Many products at once?":"可以同时推多个产品吗？","Yes. We split the volume across products on the call.":"可以。通话时我们把数量分配到各个产品。","Your offer in front of players, every day.":"每天把您的优惠推到玩家面前。","Talking heads, game reactions and storytime hooks that lead to your offer.":"口播、游戏反应和故事钩子，把用户引向您的优惠。","Registrations":"注册","Every account gets its own tracking link, so you see which videos bring sign-ups.":"每个账号都有专属追踪链接，看清哪些视频带来注册。","Deposits":"充值","With your tracker or postback we see deposits per video, not just clicks.":"接入您的追踪器或回传后，我们能看到每条视频的充值，而不只是点击。","Which geos do you work with?":"支持哪些地区？","Any language, any geo you work in. We set it on the call.":"任何语言、您做的任何地区。通话时确定。","Can you use our offer and promo code?":"可以放我们的优惠和优惠码吗？","Yes. We put your link, promo code or bonus into the videos and the profiles.":"可以。我们把您的链接、优惠码或奖励放进视频和主页。","Your creators, everywhere. Without a single shoot.":"您的创作者无处不在，无需一次拍摄。","Lifestyle, trends and comment replies that send fans to the profile. We count follows and profile clicks.":"生活方式、热门趋势和评论回复，把粉丝带到主页。我们统计关注和主页点击。","Profile clicks":"主页点击","Each account has a tracking link to the profile or link page.":"每个账号都有指向主页或链接页的追踪链接。","Follows and subs":"关注和订阅","We count new follows and subscriptions per account and per format.":"按账号和格式统计新增关注和订阅。","Does the creator need to be on camera?":"创作者需要出镜吗？","No. We build an AI character from photos, or make videos without a face.":"不需要。我们根据照片打造 AI 形象，或制作不露脸的视频。","Is the content explicit?":"内容露骨吗？","No. Videos stay within platform rules and lead to the profile.":"不露骨。视频符合平台规则，并引导到主页。","Is the creator's consent needed?":"需要创作者同意吗？","Yes. We build an AI character only with the creator's written OK.":"需要。只有在创作者书面同意后才制作 AI 形象。","Feed Takeover 30 for e-commerce brands":"面向电商品牌的「信息流占领 30」","Feed Takeover 30 for iGaming":"面向 iGaming 的「信息流占领 30」","Feed Takeover 30 for creator agencies":"面向创作者与经纪公司的「信息流占领 30」","E-commerce":"电商","Creators":"创作者","Comment reply":"评论回复","Demo":"演示","Lifestyle":"生活方式","On camera":"出镜","Product in hand":"手持产品","Product talk":"产品口播","Reaction":"反应","Story":"故事","Street talk":"街头采访","Talking head":"口播","Talking":"口播","Trend":"热门趋势","Unboxing":"开箱","Walk and talk":"边走边说","Example":"示例"};
   var M = [];
 
   /* ---------- language ---------- */
-  var ru = JSON.parse($('#i18n-ru').textContent), en = { t: {}, p: {}, title: document.title };
+  var ru = JSON.parse($('#i18n-ru').textContent), zh = JSON.parse($('#i18n-zh').textContent), en = { t: {}, p: {}, title: document.title };
   $$('[data-t]').forEach(function (e) { en.t[e.getAttribute('data-t')] = e.innerHTML; });
   $$('[data-tp]').forEach(function (e) { en.p[e.getAttribute('data-tp')] = e.getAttribute('placeholder'); });
   var L = 0;
-  function T(pair) { return pair[L] || pair[0]; }
+  function T(pair) { return L === 2 ? (ZH[pair[0]] || pair[0]) : (pair[L] || pair[0]); }
+  function tr(a, b, c) { return L === 2 ? c : L ? b : a; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function setLang(l, remember) {
-    L = l === 'ru' ? 1 : 0; root.lang = L ? 'ru' : 'en';
-    var d = L ? ru : en;
+    L = l === 'ru' ? 1 : l === 'zh' ? 2 : 0; root.lang = ['en', 'ru', 'zh'][L];
+    var d = [en, ru, zh][L];
     $$('[data-t]').forEach(function (e) { var k = e.getAttribute('data-t'); if (d.t[k] != null && e.innerHTML !== d.t[k]) e.innerHTML = d.t[k]; });
     $$('[data-tp]').forEach(function (e) { var k = e.getAttribute('data-tp'); if (d.p[k] != null) e.setAttribute('placeholder', d.p[k]); });
     document.title = d.title || en.title;
-    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === root.lang)); });
+    $$('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === ['en', 'ru', 'zh'][L])); });
     if (remember) store.set('o-lang', root.lang);
     renderNiche(false); calc(); labelFeed();
   }
@@ -150,7 +152,7 @@
   function renderNiche(anim) {
     var n = N[S.n];
     body.setAttribute('data-niche', S.n);
-    var ot = $('#ot'); if (ot) ot.textContent = (L ? 'Что входит в ' : "What's in ") + T(ONAME[S.n]);
+    var ot = $('#ot'); if (ot) ot.textContent = tr("What's in ", 'Что входит в ', '') + T(ONAME[S.n]) + tr('', '', '包含哪些内容');
     $$('[data-n]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.n === S.n)); });
     var paint = function () {
       $('#nh').textContent = T(n.h);
@@ -184,14 +186,14 @@
   });
 
   /* ---------- calculator ---------- */
-  var cn = $('#cn'), term = 1, shown = 3600, raf = 0;
-  function fmt(x) { return L ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : x.toLocaleString('en-US'); }
+  var cn = $('#cn'), term = 1, shown = 5000, raf = 0;
+  function fmt(x) { return L === 1 ? String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : x.toLocaleString('en-US'); }
   function fill() { var k = (cn.value - cn.min) / (cn.max - cn.min) * 100; cn.style.background = 'linear-gradient(90deg,var(--ink) ' + k + '%,var(--bg2) ' + k + '%)'; }
   function calc() {
-    var v = +cn.value, p = v * 3, total = term === 3 ? Math.round(p * .9) : p;
+    var v = +cn.value, p = v * 5, total = term === 3 ? Math.round(p * .9) : p;
     $('#cv').textContent = fmt(v);
-    $('#cu').textContent = term === 3 ? (L ? '/ месяц, оплата раз в 3 месяца' : '/ month, billed every 3 months') : (L ? '/ месяц' : '/ month');
-    $('#cday').textContent = L ? '≈ ' + Math.round(v / 30) + ' роликов в день' : '≈ ' + Math.round(v / 30) + ' videos a day';
+    $('#cu').textContent = term === 3 ? tr('/ month, billed every 3 months', '/ месяц, оплата раз в 3 месяца', '/ 月，每 3 个月付一次') : tr('/ month', '/ месяц', '/ 月');
+    $('#cday').textContent = tr('≈ ' + Math.round(v / 30) + ' videos a day', '≈ ' + Math.round(v / 30) + ' роликов в день', '≈ 每天 ' + Math.round(v / 30) + ' 条视频');
     var to = total, from = shown; cancelAnimationFrame(raf);
     if (reduce) { shown = to; $('#cp').textContent = '$' + fmt(to); return; }
     var t0 = performance.now();
@@ -258,9 +260,9 @@
       .then(function () {
         btn.disabled = false; form.reset();
         if (window.gtag) gtag('event', 'generate_lead', { form_id: 'lead', niche: S.n });
-        msg.textContent = L ? 'Спасибо! Напишем вам на ' + pc + ' в течение 4 часов.' : 'Thanks! We will message you at ' + pc + ' within 4 hours.';
+        msg.textContent = tr('Thanks! We will message you at ' + pc + ' within 4 hours.', 'Спасибо! Напишем вам на ' + pc + ' в течение 4 часов.', '谢谢！我们会在 4 小时内通过 ' + pc + ' 联系您。');
       })
-      .catch(function () { btn.disabled = false; msg.textContent = L ? 'Не отправилось. Напишите нам в Telegram @lowerhop.' : 'Could not send. Message us on Telegram @lowerhop.'; });
+      .catch(function () { btn.disabled = false; msg.textContent = tr('Could not send. Message us on Telegram @lowerhop.', 'Не отправилось. Напишите нам в Telegram @lowerhop.', '发送失败。请在 Telegram 联系 @lowerhop。'); });
   });
 
   /* ---------- boot ---------- */
@@ -272,7 +274,7 @@
   function boot(list) {
     M = (Array.isArray(list) && list.length ? list : FALLBACK).filter(function (m) { return m.style !== 'ps2'; });
     buildPhone(); startPhone();
-    setLang(/^(ru|en)$/.test(lp || '') ? lp : store.get('o-lang') || (/^(ru|uk|be|kk)$/.test(navLang) ? 'ru' : 'en'), false);
+    setLang(/^(ru|en|zh)$/.test(lp || '') ? lp : 'en', false);
     fill(); onScroll();
   }
   fetch('assets/videos/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function () { boot(FALLBACK); });
