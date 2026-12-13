@@ -266,15 +266,17 @@
   });
 
   /* ---------- boot ---------- */
-  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+  var LP = { en: '/', zh: '/zh/', ru: '/ru/' }, WEB = /^https?:$/.test(location.protocol);
+  $$('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { var l = b.getAttribute('data-lang'); if (WEB && location.pathname !== LP[l]) { location.href = LP[l] + location.hash; return; } setLang(l, true); }); });
   var navLang = (navigator.language || 'en').slice(0, 2).toLowerCase(), lp = q.get('lang');
+  if (WEB && (lp === 'zh' || lp === 'ru') && location.pathname === '/') { location.replace(LP[lp] + location.hash); return; }
   var FALLBACK = ['g01', 'g02', 'g03', 'g04', 'g05', 'g06', 'r1', 'r2', 'r3', 'r4', 'g07', 'g08'].map(function (id, i) {
     return { niche: ['ecom', 'casino', 'of'][i % 3], style: 'ugc', file: 'assets/videos/' + id + '.mp4', poster: 'assets/videos/' + id + '.jpg', en: 'Example', ru: 'Пример' };
   });
   function boot(list) {
     M = (Array.isArray(list) && list.length ? list : FALLBACK).filter(function (m) { return m.style !== 'ps2'; });
     buildPhone(); startPhone();
-    setLang(/^(ru|en|zh)$/.test(lp || '') ? lp : 'en', false);
+    setLang(/^(ru|en|zh)$/.test(lp || '') ? lp : (root.getAttribute('data-l0') || 'en'), false);
     fill(); onScroll();
   }
   fetch('assets/videos/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function () { boot(FALLBACK); });
