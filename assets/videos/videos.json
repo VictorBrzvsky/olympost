@@ -11,6 +11,7 @@
   {"niche":"of","style":"ugc","file":"assets/videos/r3.mp4","poster":"assets/videos/r3.jpg","en":"Talking","ru":"Разговорный","temp":true},
   {"niche":"of","style":"ugc","file":"assets/videos/g08.mp4","poster":"assets/videos/g08.jpg","en":"Street talk","ru":"Разговор на улице","temp":true},
 
+  {"niche":"ecom","style":"ugc","file":"assets/videos/e1.mp4","poster":"assets/videos/e1.jpg","en":"Product review with captions","ru":"Обзор товара с субтитрами"},
   {"niche":"ecom","style":"ugc","file":"assets/videos/g03.mp4","poster":"assets/videos/g03.jpg","en":"Product in hand","ru":"Товар в руке","temp":true},
   {"niche":"ecom","style":"ugc","file":"assets/videos/g01.mp4","poster":"assets/videos/g01.jpg","en":"Unboxing","ru":"Распаковка","temp":true},
   {"niche":"ecom","style":"ugc","file":"assets/videos/g02.mp4","poster":"assets/videos/g02.jpg","en":"Demo","ru":"Демонстрация","temp":true},
