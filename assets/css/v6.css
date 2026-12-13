@@ -360,3 +360,26 @@ html:lang(zh) .hero h1{font-size:clamp(34px,4.6vw,64px)}
 .alist a.seg:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .fmts{margin:-8px 0 36px}.fmts b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:12px}
 .fmts ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.fmts li{padding:8px 14px;border-radius:999px;background:var(--bg);font-size:14px}
+/* v8.4 ICP cards */
+.ilist{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:16px;padding:0;margin:0}
+.ilist>li{grid-column:span 2}.ilist>li:nth-child(n+4){grid-column:span 3}
+.icp a.seg{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:28px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.icp a.seg:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(0,0,0,.3)}
+.duo{display:flex;justify-content:center;align-items:flex-end;gap:10px;height:200px;padding-top:22px;overflow:hidden}
+.duo.t1{background:var(--lime)}.duo.t2{background:var(--ink)}.duo.t3{background:var(--bg2)}
+.duo video{width:104px;aspect-ratio:9/16;object-fit:cover;border-radius:16px 16px 0 0;background:#000;flex:none;align-self:flex-start}
+.duo video+video{margin-top:26px}
+.ilist>li:nth-child(n+4) .duo video{width:118px}
+.ib{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ib b{font:600 24px/1.15 var(--h);letter-spacing:-.02em}
+.icp a.seg:hover .ib b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ib>p{font-size:15px;color:var(--mut);line-height:1.5}
+.res{background:var(--bg);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.res small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--mut)}
+.res span{font-weight:600;font-size:16px;line-height:1.3}
+.fm{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:auto 0 0}
+.fm li{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
+.also{margin-top:22px;color:var(--mut);font-size:15px}
+.also a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1000px){.ilist{grid-template-columns:1fr 1fr}.ilist>li,.ilist>li:nth-child(n+4){grid-column:auto}}
+@media (max-width:600px){.ilist{grid-template-columns:1fr}.duo{height:180px}}
