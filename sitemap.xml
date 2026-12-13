@@ -82,6 +82,87 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://olympost.co/personal-brand/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/personal-brand/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/zh/personal-brand/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/personal-brand/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/ru/personal-brand/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/personal-brand/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/personal-brand/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/apps-igaming/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/zh/apps-igaming/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/ru/apps-igaming/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/music/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/music/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/music/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/music/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/zh/music/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/music/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/music/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/music/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://olympost.co/ru/music/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/music/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/music/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/music/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/music/"/>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://olympost.co/traffic-arbitrage/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/traffic-arbitrage/"/>
     <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/traffic-arbitrage/"/>
@@ -132,33 +213,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/account-network/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/account-network/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/account-network/"/>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://olympost.co/apps-igaming/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://olympost.co/zh/apps-igaming/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
-    <lastmod>2026-12-13</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://olympost.co/ru/apps-igaming/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://olympost.co/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://olympost.co/zh/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://olympost.co/ru/apps-igaming/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://olympost.co/apps-igaming/"/>
     <lastmod>2026-12-13</lastmod>
     <priority>0.8</priority>
   </url>

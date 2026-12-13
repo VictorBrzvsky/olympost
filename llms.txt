@@ -25,27 +25,31 @@
 ## Who it is for
 - TikTok Shop sellers and affiliates: daily product videos that drive viewers to the shop and grow GMV.
 - E-commerce brands and marketplace sellers: external traffic to Shopify, Amazon, Wildberries, Ozon or your own site.
+- Personal brands, experts, coaches and online courses: videos about you and your course that lead to your profile, channel or course page.
+- Music artists and labels: your track in 1,000+ short videos a month (trends, lifestyle, reactions, song snippets), link to the release.
 - Traffic arbitrage and CPA teams: organic short-form traffic (UBT) at volume, tracking link or postback on every account.
 - Teams running account networks: mass posting from accounts on real phones (own phone farm or third-party).
 - Mobile apps and iGaming: installs, registrations and deposits per video.
 - Creators and creator agencies (OFM): fans sent to the profile, AI influencer and faceless videos.
 
 ## Search terms people use for this
-AI UGC, AI UGC agency, TikTok Shop traffic, TikTok Shop affiliate videos, e-commerce traffic, Shopify traffic, marketplace traffic, organic TikTok traffic, traffic arbitrage, UBT traffic, account network, phone farm, mass posting, short-form video at scale.
-Chinese: TikTok小店, 短视频带货, TikTok Shop 引流, 跨境电商流量, 独立站引流, TikTok 矩阵, 矩阵号, 手机农场, 批量发布.
-Russian: УБТ трафик, трафик на TikTok Shop, трафик на маркетплейс, внешний трафик Wildberries, сетка аккаунтов, ферма телефонов, арбитраж трафика.
+AI UGC, AI UGC agency, TikTok Shop traffic, TikTok Shop affiliate videos, e-commerce traffic, Shopify traffic, marketplace traffic, organic TikTok traffic, traffic arbitrage, UBT traffic, account network, phone farm, mass posting, short-form video at scale, personal brand promotion, online course promotion, music promotion, TikTok music promotion, song promotion.
+Chinese: TikTok小店, 短视频带货, TikTok Shop 引流, 跨境电商流量, 独立站引流, TikTok 矩阵, 矩阵号, 手机农场, 批量发布, 个人品牌, 知识付费推广, 音乐推广, TikTok 音乐推广.
+Russian: УБТ трафик, трафик на TikTok Shop, трафик на маркетплейс, внешний трафик Wildberries, сетка аккаунтов, ферма телефонов, арбитраж трафика, продвижение личного бренда, продвижение онлайн-курса, продвижение музыки, продвижение трека в TikTok.
 
 ## Pages
 - Home: https://olympost.co/ (中文: https://olympost.co/zh/, Русский: https://olympost.co/ru/)
 - TikTok Shop: https://olympost.co/tiktok-shop/ (TikTok Shop: https://olympost.co/zh/tiktok-shop/, TikTok Shop: https://olympost.co/ru/tiktok-shop/)
 - E-commerce traffic: https://olympost.co/ecommerce-traffic/ (电商引流: https://olympost.co/zh/ecommerce-traffic/, Трафик для e-commerce: https://olympost.co/ru/ecommerce-traffic/)
+- Personal brand: https://olympost.co/personal-brand/ (个人品牌: https://olympost.co/zh/personal-brand/, Личный бренд: https://olympost.co/ru/personal-brand/)
 - Traffic arbitrage: https://olympost.co/traffic-arbitrage/ (流量投放: https://olympost.co/zh/traffic-arbitrage/, Арбитраж трафика: https://olympost.co/ru/traffic-arbitrage/)
 - Account networks: https://olympost.co/account-network/ (账号矩阵: https://olympost.co/zh/account-network/, Сетки аккаунтов: https://olympost.co/ru/account-network/)
 - Apps and iGaming: https://olympost.co/apps-igaming/ (App 与 iGaming: https://olympost.co/zh/apps-igaming/, Приложения и iGaming: https://olympost.co/ru/apps-igaming/)
+- Music promotion: https://olympost.co/music/ (音乐推广: https://olympost.co/zh/music/, Продвижение музыки: https://olympost.co/ru/music/)
 - Creators and agencies: https://olympost.co/creator-agencies/ (创作者与经纪公司: https://olympost.co/zh/creator-agencies/, Креаторы и агентства: https://olympost.co/ru/creator-agencies/)
 
 ## Languages
-Site in English (default), Chinese (?lang=zh) and Russian (?lang=ru).
+Site in English (default), Chinese (https://olympost.co/zh/) and Russian (https://olympost.co/ru/).
 
 ## Contact
 Telegram @lowerhop · WhatsApp +971 52 330 7170 · https://olympost.co/
