@@ -277,7 +277,7 @@
     M = (Array.isArray(list) && list.length ? list : FALLBACK).filter(function (m) { return m.style !== 'ps2'; });
     buildPhone(); startPhone();
     setLang(/^(ru|en|zh)$/.test(lp || '') ? lp : (root.getAttribute('data-l0') || 'en'), false);
-    fill(); onScroll();
+    fill(); onScroll(); if ($("#who")) watch($("#who"));
   }
   fetch('assets/videos/videos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(boot).catch(function () { boot(FALLBACK); });
 })();
