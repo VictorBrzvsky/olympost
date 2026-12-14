@@ -600,3 +600,12 @@ details p{color:var(--ink2)}
 }
 @media (min-width:1100px){.octa{flex-wrap:nowrap}}
 @media (max-width:900px){.octa .btn.ghost{display:none}}
+/* v9.2 examples wall + hero niche chips */
+.reel.wall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;overflow:visible;margin:0;padding:0}
+.reel.wall .tile{display:block!important;transform:none!important;border-radius:20px}
+.reel.wall .tile:nth-child(6n+2),.reel.wall .tile:nth-child(6n+5){transform:translateY(-22px)!important}
+.hchips{margin-top:18px}
+.hchips .lbl{background:none;border:0;padding:0 4px 0 0;color:rgba(255,255,255,.6);font-size:13px;align-self:center}
+@media (max-width:1000px){.reel.wall{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.reel.wall{grid-template-columns:repeat(2,1fr);gap:10px}.reel.wall .tile:nth-child(n+9){display:none!important}.reel.wall .tile:nth-child(6n+2),.reel.wall .tile:nth-child(6n+5){transform:none!important}}
+@media (max-width:900px){.hchips{margin-top:12px}.hchips .lbl{display:none}}
