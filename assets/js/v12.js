@@ -60,3 +60,23 @@
     document.querySelectorAll('.acts, #start').forEach(function (x) { o.observe(x); });
   }
 })();
+// v13: hero phones swap clips one phone at a time
+(function () {
+  var ph = [].slice.call(document.querySelectorAll('.ph[data-clips]'));
+  if (!ph.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var st = ph.map(function (p) { return { v: p.querySelector('video'), c: p.dataset.clips.split(','), i: 0 }; });
+  var k = 0, on = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { on = e[0].isIntersecting; }).observe(ph[0].parentNode);
+  setInterval(function () {
+    if (!on || document.hidden) return;
+    var s = st[k]; k = (k + 1) % st.length;
+    s.i = (s.i + 1) % s.c.length;
+    var f = '/assets/videos/' + s.c[s.i];
+    s.v.classList.add('sw');
+    setTimeout(function () {
+      s.v.poster = f + '.jpg'; s.v.src = f + '.mp4';
+      var p = s.v.play(); if (p && p.catch) p.catch(function () {});
+      s.v.classList.remove('sw');
+    }, 350);
+  }, 2600);
+})();
