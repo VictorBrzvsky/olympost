@@ -150,6 +150,7 @@
   /* ---------- niche tabs ---------- */
   var nwrap = $('.nwrap'), reel = $('#reel');
   function renderNiche(anim) {
+    if (!$('.tabs')) { renderWall(); return; }
     var n = N[S.n];
     body.setAttribute('data-niche', S.n);
     var ot = $('#ot'); if (ot) ot.textContent = tr("What's in ", 'Что входит в ', '') + T(ONAME[S.n]) + tr('', '', '包含哪些内容');
@@ -179,7 +180,17 @@
   $$('[data-n]').forEach(function (b) {
     b.addEventListener('click', function () { if (S.n === b.dataset.n) return; S.n = b.dataset.n; pushUrl(); renderNiche(true); });
   });
-  $('.tabs').addEventListener('keydown', function (e) {
+  function renderWall() {
+    if (!reel || !M.length) return;
+    var by = {}, out = [];
+    M.forEach(function (m) { (by[m.niche] = by[m.niche] || []).push(m); });
+    var ks = Object.keys(by);
+    for (var i = 0; out.length < M.length; i++) ks.forEach(function (k) { if (by[k][i]) out.push(by[k][i]); });
+    out.splice(3, 0, { file: 'assets/videos/p2.mp4', poster: 'assets/videos/p2.jpg', en: 'PS2 format', ru: 'Формат PS2' });
+    reel.innerHTML = out.slice(0, 12).map(function (m) { return vid(m); }).join('');
+    watch(reel);
+  }
+  if ($('.tabs')) $('.tabs').addEventListener('keydown', function (e) {
     var tabs = $$('[data-n]'), i = tabs.indexOf(document.activeElement);
     if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
     var t = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; t.focus(); t.click();
