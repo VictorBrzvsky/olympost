@@ -147,7 +147,7 @@ h1{font-size:clamp(36px,4.4vw,58px);line-height:1.04}
 .lead .btn{height:56px;font-size:16.5px}
 .dash{margin-top:56px}
 .sec{padding:96px 0}
-.sec.alt{background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.sec.band{background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .sh{max-width:760px;margin-bottom:40px}
 .ey{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5d7a00;margin-bottom:12px}
 .sh .lead-s{margin:14px 0 0}
@@ -274,3 +274,14 @@ h1{font-size:clamp(32px,3.6vw,48px)}
 @media (max-width:600px){h1{font-size:28px}h1 .hl{font-size:1.3em}}
 h1 .hl{display:inline;font-size:1em;margin:0;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px;margin-left:-4px}
 @media (max-width:600px){h1 .hl{font-size:1em}h1{font-size:31px}}
+/* v11.2 visual cleanup */
+.hero-l .sub{font-size:17px;max-width:600px}
+.gv{margin-top:12px}
+.dash-b{grid-template-columns:220px 1fr 200px}
+.dash-b>div{padding:16px}
+.tiles{gap:8px}
+.tile figcaption{top:6px;bottom:auto;font-size:10px}
+.stat .big{font-size:30px}
+.fear h3{font-size:19px}
+.fear p,.steps p{font-size:15px}
+.steps h3{line-height:1.25}
