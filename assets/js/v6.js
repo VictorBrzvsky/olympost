@@ -259,22 +259,23 @@
     if (/^@?[A-Za-z][A-Za-z0-9_]{3,31}$/.test(v)) return '@' + v.replace(/^@/, '');
     return null;
   }
-  var form = $('#lead');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var c = $('#fc'), pc = parseContact(c.value), msg = $('#fmsg'), err = $('#fce');
-    c.setAttribute('aria-invalid', String(!pc)); err.hidden = !!pc;
-    if (!pc) { c.focus(); return; }
-    if ($('#fw').value) return;
-    var btn = $('button', form); btn.disabled = true; msg.textContent = '';
-    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contact: pc, brand: $('#fb').value.trim().slice(0, 120), source: 'site', niche: S.n, lang: root.lang }) })
-      .then(function (x) { if (!x.ok) throw 0; })
-      .then(function () {
-        btn.disabled = false; form.reset();
-        if (window.gtag) gtag('event', 'generate_lead', { form_id: 'lead', niche: S.n });
-        msg.textContent = tr('Thanks! We will message you at ' + pc + ' within 4 hours.', 'Спасибо! Напишем вам на ' + pc + ' в течение 4 часов.', '谢谢！我们会在 4 小时内通过 ' + pc + ' 联系您。');
-      })
-      .catch(function () { btn.disabled = false; msg.textContent = tr('Could not send. Message us on Telegram @lowerhop.', 'Не отправилось. Напишите нам в Telegram @lowerhop.', '发送失败。请在 Telegram 联系 @lowerhop。'); });
+  $$('form[data-lead]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = $('[name=contact]', form), br = $('[name=brand]', form), hp = $('[name=website]', form), pc = parseContact(c.value), msg = $('.msg', form), err = $('.err', form);
+      c.setAttribute('aria-invalid', String(!pc)); err.hidden = !!pc;
+      if (!pc) { c.focus(); return; }
+      if (hp && hp.value) return;
+      var btn = $('button', form); btn.disabled = true; msg.textContent = '';
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contact: pc, brand: br ? br.value.trim().slice(0, 120) : '', source: 'site-' + form.dataset.lead, niche: S.n, lang: root.lang }) })
+        .then(function (x) { if (!x.ok) throw 0; })
+        .then(function () {
+          btn.disabled = false; form.reset();
+          if (window.gtag) gtag('event', 'generate_lead', { form_id: form.dataset.lead, niche: S.n });
+          msg.textContent = tr('Thanks! We will message you at ' + pc + ' within 4 hours.', 'Спасибо! Напишем вам на ' + pc + ' в течение 4 часов.', '谢谢！我们会在 4 小时内通过 ' + pc + ' 联系您。');
+        })
+        .catch(function () { btn.disabled = false; msg.textContent = tr('Could not send. Message us on Telegram @lowerhop.', 'Не отправилось. Напишите нам в Telegram @lowerhop.', '发送失败。请在 Telegram 联系 @lowerhop。'); });
+    });
   });
 
   /* ---------- boot ---------- */
