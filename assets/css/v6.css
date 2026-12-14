@@ -609,3 +609,19 @@ details p{color:var(--ink2)}
 @media (max-width:1000px){.reel.wall{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.reel.wall{grid-template-columns:repeat(2,1fr);gap:10px}.reel.wall .tile:nth-child(n+9){display:none!important}.reel.wall .tile:nth-child(6n+2),.reel.wall .tile:nth-child(6n+5){transform:none!important}}
 @media (max-width:900px){.hchips{margin-top:12px}.hchips .lbl{display:none}}
+/* v9.3 hero lead form */
+.hf{margin-top:24px;max-width:520px}
+.hrow{display:flex;gap:8px;padding:6px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);box-shadow:0 0 50px -10px rgba(190,160,255,.6)}
+.hrow input{flex:1;min-width:0;height:48px;border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:0 16px}
+.hrow input::placeholder{color:rgba(255,255,255,.55)}
+.hrow input:focus{outline:none}
+.hrow:focus-within{border-color:var(--lime)}
+.hrow input[aria-invalid=true]{color:#ffb4ab}
+.hf .btn{margin-top:0;height:48px;padding:0 20px;font-size:15px;background:var(--lime);color:var(--dk)}
+.hf .err{margin-top:8px}.hf .msg{margin-top:8px;min-height:0;font-size:14px}
+.halt{margin-top:10px;font-size:13px;color:rgba(255,255,255,.6)}
+.halt a{color:#fff}
+@media (max-width:900px){.hf{margin-top:14px}.hrow{flex-direction:column;border-radius:22px}.hrow input{height:46px}.hf .btn{width:100%;justify-content:center}.hf .btn svg{display:none}}
+.otx h1{font-size:clamp(38px,4.3vw,62px)}
+@media (max-height:900px) and (min-width:901px){.otx[data-g="5"] .ochk{display:none}.orb-pin[data-g="5"] .orb-txt{top:52%}}
+@media (max-width:900px){.otx[data-g="5"] .hchips{display:none}}
