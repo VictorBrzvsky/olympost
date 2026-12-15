@@ -458,3 +458,21 @@ h1{max-width:13ch;font-size:clamp(42px,4.3vw,76px)}
 .fit b{color:var(--ink);font-weight:600}
 .kg{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 @media (max-width:760px){.kg{grid-template-columns:1fr;gap:26px}}
+/* v16: format dialog, full-height clips that change like stories */
+.fd-v{position:relative;overflow:hidden}
+.fd-v video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity .45s}
+.fd-v video.on{opacity:1}
+.fd-s{position:absolute;left:14px;right:14px;top:14px;display:flex;gap:5px}
+.fd-s i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.4);overflow:hidden;box-shadow:0 0 4px rgba(0,0,0,.25)}
+.fd-s i.done{background:#fff}
+.fd-s i.now:after{content:"";display:block;height:100%;background:#fff;transform-origin:left;animation:fds 3.4s linear both}
+@keyframes fds{from{transform:scaleX(0)}}
+.fd-nx{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
+.fd-nx:focus-visible{outline:3px solid var(--el2);outline-offset:-5px}
+@media (min-width:761px){
+.fd{width:min(1000px,calc(100vw - 32px));overflow:hidden}
+.fd-in{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr);height:min(720px,calc(100dvh - 40px))}
+.fd-t{overflow-y:auto}
+#f-ps2 .fd-in{height:min(840px,calc(100dvh - 40px))}
+}
+@media (max-width:760px){.fd-v{aspect-ratio:1/1}.fd-v video{object-position:50% 25%}.fd-s{right:66px}}

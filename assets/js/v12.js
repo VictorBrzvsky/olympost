@@ -82,17 +82,31 @@
 })();
 // v14: format dialogs
 (function () {
-  function stop(d) { var v = d.querySelector('video'); if (v) v.pause(); if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); }
+  // clips change like stories: the hidden video preloads the next clip, then both cross-fade
+  var STEP = 3400, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function load(v, f) { f = '/assets/videos/' + f; if (v.dataset.f === f) return; v.dataset.f = f; v.poster = f + '.jpg'; v.preload = 'auto'; v.src = f + '.mp4'; }
+  function show(d, n) {
+    var w = d.querySelector('.fd-v'), c = w.dataset.show.split(','), vs = w.querySelectorAll('video'), cur = w.querySelector('video.on'), nx = vs[0] === cur ? vs[1] : vs[0];
+    n = n % c.length; d._n = n;
+    if (n || cur.dataset.f) { load(nx, c[n]); nx.currentTime = 0; play(nx); nx.classList.add('on'); cur.classList.remove('on'); var old = cur; cur = nx; nx = old; } else { load(cur, c[0]); play(cur); }
+    w.querySelectorAll('.fd-s i').forEach(function (b, i) { b.className = i < n ? 'done' : i === n ? 'now' : ''; });
+    clearTimeout(d._t); clearTimeout(d._p);
+    d._p = setTimeout(function () { nx.pause(); load(nx, c[(n + 1) % c.length]); }, 600);
+    if (!still) d._t = setTimeout(function () { show(d, n + 1); }, STEP);
+  }
+  function stop(d) { if (d.open) return; clearTimeout(d._t); clearTimeout(d._p); d.querySelectorAll('video').forEach(function (v) { v.pause(); }); if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); }
   function open(k) {
     var d = document.getElementById('f-' + k);
     if (!d || typeof d.showModal !== 'function' || d.open) return;
-    d.showModal(); d.scrollTop = 0;
+    d.showModal(); d.scrollTop = 0; d.querySelector('.fd-t').scrollTop = 0; show(d, 0);
     history.replaceState(null, '', '#f-' + k);
     if (window.gtag) gtag('event', 'open_format', { format: k });
   }
   document.querySelectorAll('[data-fmt]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(a.dataset.fmt); }); });
   document.querySelectorAll('dialog.fd').forEach(function (d) {
     d.querySelector('.x').addEventListener('click', function () { d.close(); });
+    d.querySelector('.fd-nx').addEventListener('click', function () { show(d, d._n + 1); });
     d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-open]')) d.close(); });
     d.addEventListener('close', function () { stop(d); });
   });
