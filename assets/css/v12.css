@@ -330,3 +330,6 @@ h1{max-width:13ch;font-size:clamp(42px,4.3vw,76px)}
 @media (max-width:600px){.phones{height:380px}.ph.ph-l{left:3%;transform:translateY(-47%) rotate(-5deg)}.ph.ph-r{right:3%;transform:translateY(-47%) rotate(5deg)}.ph .tag{font-size:11px;left:7px;bottom:7px}}
 .hero{overflow-x:clip}
 @media (max-width:600px){.acts .btn,.btn.lg,.mbar{white-space:normal;text-align:center;height:auto;min-height:54px;padding:13px 18px;line-height:1.25}}
+.ph.ph-r .tag{left:auto;right:12px;top:14px;bottom:auto;width:min-content;min-width:72px;box-sizing:border-box;text-align:center;line-height:1.2}
+@media (max-width:600px){.ph.ph-r .tag{right:9px;top:12px;min-width:60px;padding:4px 5px;font-size:10px}}
+@media (max-width:980px){.phones{margin-bottom:76px}.phcap{bottom:auto;top:calc(100% + 4px)}}
