@@ -1,5 +1,5 @@
 /* Olympost blog. Same tokens, fonts, header and footer as v12 home; reading-first article layout. */
-:root{--paper:#fff;--stone:#f0f1f3;--ink:#0d1424;--mut:#576072;--line:#dde1e7;--lime:#c6f432;--hd:68px}
+:root{--paper:#fff;--stone:#f0f1f3;--ink:#0a1230;--mut:#576072;--line:#dde1e7;--lime:#ff7a3d;--el2:#6cc4ff;--hd:68px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 "Golos Text","Golos Fallback",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -14,7 +14,7 @@ h1,h2,h3,.logo{font-family:"Geologica","Geologica Fallback",system-ui,sans-serif
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:10px;border:0;font:600 16px/1 "Golos Text",system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s}
 .btn.lime{background:var(--lime);color:var(--ink);box-shadow:inset 0 -2px 0 rgba(13,20,36,.14)}
-.btn.lime:hover{background:#d4fa55}
+.btn.lime:hover{background:#ff9058}
 .btn.ink{background:var(--ink);color:#fff}
 .btn.ink:hover{background:#1f2a40}
 .btn.sm{height:40px;padding:0 16px;font-size:14.5px}
@@ -79,10 +79,10 @@ h1,h2,h3,.logo{font-family:"Geologica","Geologica Fallback",system-ui,sans-serif
 .cta>p{color:rgba(255,255,255,.82);font-size:17px;line-height:1.55;max-width:56ch}
 .cta ul{list-style:none;padding:0;margin:16px 0 22px!important;font-size:16px}
 .cta li{position:relative;padding-left:26px;margin:6px 0!important;color:#fff}
-.cta li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--lime);border-bottom:2.5px solid var(--lime);transform:rotate(-45deg)}
+.cta li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--el2);border-bottom:2.5px solid var(--el2);transform:rotate(-45deg)}
 .cta-a{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .cta .btn{text-decoration:none}
-.cta .btn:hover{background:#d4fa55}
+.cta .btn:hover{background:#ff9058}
 .tlink{color:rgba(255,255,255,.78);font-size:15.5px}
 .prose .cta a.tlink:hover{background:none;color:#fff}
 
