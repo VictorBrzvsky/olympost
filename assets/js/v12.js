@@ -80,3 +80,59 @@
     }, 350);
   }, 2600);
 })();
+// v14: format dialogs
+(function () {
+  function stop(d) { var v = d.querySelector('video'); if (v) v.pause(); if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search); }
+  function open(k) {
+    var d = document.getElementById('f-' + k);
+    if (!d || typeof d.showModal !== 'function' || d.open) return;
+    d.showModal(); d.scrollTop = 0;
+    history.replaceState(null, '', '#f-' + k);
+    if (window.gtag) gtag('event', 'open_format', { format: k });
+  }
+  document.querySelectorAll('[data-fmt]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); open(a.dataset.fmt); }); });
+  document.querySelectorAll('dialog.fd').forEach(function (d) {
+    d.querySelector('.x').addEventListener('click', function () { d.close(); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-open]')) d.close(); });
+    d.addEventListener('close', function () { stop(d); });
+  });
+  var m = location.hash.match(/^#f-(\w+)$/); if (m) open(m[1]);
+})();
+// v14: price calculator. Volume discount is interpolated between these points: [videos, % off]
+(function () {
+  var R = document.getElementById('pR'); if (!R) return;
+  var M = JSON.parse(document.getElementById('lm').textContent), $ = function (i) { return document.getElementById(i); };
+  var U = { base: 5, min: 1000, max: 10000, step: 500, off: [[1000, 0], [2000, 3], [3000, 5], [5000, 9], [7500, 12], [10000, 15]] };
+  var S = { base: 50, min: 200, max: 2000, step: 50, off: [[200, 0], [400, 3], [600, 5], [1000, 9], [1500, 12], [2000, 15]] };
+  var C = { u: U, p: S, c: S }, PHONES = 1000, END = Date.UTC(2026, 11, 26), f = 'u', term = 1;
+  var nf = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, M.lang === 'ru' ? ' ' : ','); };
+  function pct(c, n) { for (var i = 1; i < c.off.length; i++) if (n <= c.off[i][0]) { var a = c.off[i - 1], b = c.off[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return c.off[c.off.length - 1][1]; }
+  function term3() { return Date.now() < END ? 15 : 10; } // after December 25 the usual 10% for 3 months stays
+  function draw() {
+    var c = C[f], n = +R.value, p = pct(c, n), one = Math.round(c.base * (100 - p)) / 100, vids = Math.round(n * one), t3 = term3(), full = vids + PHONES, mon = term === 3 ? Math.round(full * (100 - t3) / 100) : full;
+    R.style.setProperty('--f', (n - c.min) / (c.max - c.min) * 100 + '%');
+    R.setAttribute('aria-valuetext', nf(n));
+    $('pA').textContent = '$' + nf(mon); $('pN').textContent = nf(n); $('pDy').textContent = Math.ceil(n / 30);
+    $('pL').textContent = nf(n) + ' ' + M.p[f]; $('pP').textContent = '$' + (one % 1 ? one.toFixed(2) : one); $('pV').textContent = '$' + nf(vids);
+    $('pO').hidden = p < .5; $('pO').textContent = M.p.off.replace('{p}', Math.round(p));
+    $('p3r').hidden = $('pT').hidden = term !== 3;
+    $('p3v').textContent = '−$' + nf(full - mon);
+    $('pT').textContent = M.p.tot.replace('{t}', '$' + nf(mon * 3)).replace('{s}', '$' + nf((full - mon) * 3));
+    $('pPct').textContent = '−' + t3 + '%';
+  }
+  R.addEventListener('input', draw);
+  document.querySelectorAll('[name=pf]').forEach(function (r) { r.addEventListener('change', function () {
+    f = r.value; var c = C[f]; R.min = c.min; R.max = c.max; R.step = c.step; R.value = c.min; $('pMin').textContent = nf(c.min); $('pMax').textContent = nf(c.max); draw();
+  }); });
+  document.querySelectorAll('[name=pt]').forEach(function (r) { r.addEventListener('change', function () { term = +r.value; draw(); }); });
+  function tick() {
+    var s = Math.floor((END - Date.now()) / 1000);
+    if (s <= 0) { $('tmr').hidden = true; draw(); return; }
+    var p = function (x) { return (x < 10 ? '0' : '') + x; }, d = M.p.d;
+    $('clk').textContent = Math.floor(s / 86400) + d[0] + ' ' + p(Math.floor(s / 3600) % 24) + d[1] + ' ' + p(Math.floor(s / 60) % 60) + d[2] + ' ' + p(s % 60) + d[3];
+    setTimeout(tick, 1000);
+  }
+  // browsers restore form state on reload: start from what is checked
+  var a = document.querySelector('[name=pf]'), b = document.querySelector('[name=pt]'); a.checked = b.checked = true; R.value = 1000;
+  draw(); tick();
+})();
