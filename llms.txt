@@ -1,6 +1,6 @@
 # Olympost
 
-> Olympost is a done-for-you AI UGC video agency. We make AI UGC videos about your product and post them every day on TikTok, Instagram Reels and YouTube Shorts from accounts on real phones. $5 per video, from 1,000 videos a month. 2M+ views a month, or we keep working free until you get there.
+> Olympost is a done-for-you AI UGC video agency. We make ultra-realistic AI UGC videos about your product and post them every day on TikTok, Instagram Reels and YouTube Shorts from accounts on real phones. $5 per video, from 1,000 videos a month. 5M+ views a month, or we keep working free until you get there.
 
 ## What it does
 - Generates short AI UGC videos about your product in any language: product in hand, unboxing, talking head, reactions, trends.

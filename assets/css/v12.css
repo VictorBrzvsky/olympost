@@ -453,3 +453,8 @@ h1{max-width:13ch;font-size:clamp(42px,4.3vw,76px)}
 .bill dt em[hidden],.ptot[hidden]{display:none}
 .phones:before{inset:-6% -8% -4%;background:radial-gradient(40% 44% at 14% 42%,rgba(15,134,238,.42),transparent 72%),radial-gradient(34% 40% at 90% 66%,rgba(255,122,61,.4),transparent 72%)}
 .truth,.final{background-image:radial-gradient(24% 52% at 96% 108%,rgba(255,122,61,.85),transparent 74%),radial-gradient(60% 95% at 84% 114%,rgba(15,134,238,.7),transparent 70%)}
+.hero .sub b{color:var(--ink);font-weight:600}
+.fit{margin-top:22px;padding:0 6px;color:var(--mut)}
+.fit b{color:var(--ink);font-weight:600}
+.kg{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+@media (max-width:760px){.kg{grid-template-columns:1fr;gap:26px}}
