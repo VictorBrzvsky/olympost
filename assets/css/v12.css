@@ -609,3 +609,20 @@ details.acc>p.for{padding-bottom:18px;margin-top:-6px}
 .mbar:after{content:"";position:absolute;z-index:-1;inset:0;border-radius:10px;background:var(--lime)}
 .mbar.off{transform:translateY(calc(100% + 60px))}
 }
+
+/* v20: lead form with a message and a phone choice */
+.lead label i,.lead legend i{font-style:normal;font-weight:400;color:var(--mut);margin-left:4px}
+.lead textarea{border:1px solid #c9ced7;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.4;background:#fff;color:var(--ink);margin-bottom:6px;width:100%;min-height:92px;resize:vertical}
+.lead textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.fph{border:0;padding:0;margin:0 0 8px;min-width:0}
+.fph legend{font-weight:500;font-size:14px;padding:0;margin-bottom:8px}
+.fph>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fph label{position:relative;cursor:pointer}
+.lead .fph input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.fph span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;height:100%;padding:6px 10px;border:1px solid #c9ced7;border-radius:10px;font-size:14px;line-height:1.25;font-weight:500}
+.fph input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.fph input:focus-visible+span{outline:3px solid var(--el);outline-offset:2px}
+.seg-l{font-weight:600;margin-bottom:8px}
+.cpn{color:var(--mut);margin-bottom:14px}
+.cpn[hidden],.pinc[hidden],.bill>div[hidden]{display:none}
+@media (max-width:600px){.nx{display:none}}

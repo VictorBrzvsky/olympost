@@ -44,7 +44,7 @@
 @font-face{font-family:"Geologica Fallback";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:106%;ascent-override:92%;descent-override:24%}
 @font-face{font-family:"Golos Fallback";src:local("Arial"),local("Helvetica"),local("Roboto");size-adjust:102%;ascent-override:96%;descent-override:26%}</style>
 
-<link rel="stylesheet" href="/assets/css/v12.css?v=190">
+<link rel="stylesheet" href="/assets/css/v12.css?v=191">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://olympost.co/#org","name":"Olympost","url":"https://olympost.co/","description":"Done-for-you AI video service: 1,000+ AI videos a month for your product, edited and posted daily on Instagram, TikTok and YouTube Shorts from accounts on real phones. One call to set it up.","sameAs":["https://t.me/lowerhop"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","telephone":"+971523307170","url":"https://wa.me/971523307170","availableLanguage":["English","Russian"]}]},{"@type":"WebSite","@id":"https://olympost.co/#site","url":"https://olympost.co/","name":"Olympost","inLanguage":["en","zh","ru"],"publisher":{"@id":"https://olympost.co/#org"}},{"@type":"Service","@id":"https://olympost.co/#service","name":"AI UGC videos, done for you","serviceType":"AI video generation and social media posting","provider":{"@id":"https://olympost.co/#org"},"areaServed":"Worldwide","audience":{"@type":"BusinessAudience","audienceType":"Creators and OF agencies, iGaming, e-commerce"},"description":"5M+ views a month for your product: 1,000 AI UGC, cartoon and PS2-style videos posted every day on TikTok, Reels and Shorts from accounts on real phones. Short of 5M, we keep working free until you get there. Phones and accounts from $1,000 a month. Full refund up to 14 days after the first post, no minimum term.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"5000","highPrice":"50000","description":"$5 per AI UGC video: generation, editing and daily posting on Instagram, TikTok and YouTube Shorts. From 1,000 videos a month ($5,000), no upper limit. Help buying phones for your own farm, or a third-party phone farm for an extra fee."}},{"@type":"FAQPage","@id":"https://olympost.co/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need to shoot anything?","acceptedAnswer":{"@type":"Answer","text":"No. A link to your product is enough."}},{"@type":"Question","name":"How fast do we start?","acceptedAnswer":{"@type":"Answer","text":"10 days after the call. That time goes into formats, scripts, accounts and checks, so the first post is already a good one."}},{"@type":"Question","name":"How many accounts do I need?","acceptedAnswer":{"@type":"Answer","text":"We set it on the call from how much traffic you want. That is what the phones price depends on: from $1,000 a month."}},{"@type":"Question","name":"Is there a minimum?","acceptedAnswer":{"@type":"Answer","text":"From 1,000 AI UGC videos a month, or from 200 PS2 or cartoon videos. No minimum term."}},{"@type":"Question","name":"Can I post them on my own accounts too?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get every video with full rights."}}]}]}</script>
 </head>
 <body>
@@ -100,8 +100,8 @@
 </div></section>
 <section class="sec" id="how"><div class="w how">
 <div class="how-l">
-<h2 class="h2">From link to 1,000 videos in 3 steps</h2>
-<ol class="steps"><li><h3>Send a link</h3><p>Your product, store or app. We reply within 4 hours.</p></li><li><h3>Approve the style</h3><p>We agree formats, tone and scripts with you. Then we start.</p></li><li><h3>We go live</h3><p>After 10 days of preparation: ~34 posts a day, views per video in your dashboard.</p></li></ol>
+<h2 class="h2">From request to 1,000 videos in 3 steps</h2>
+<ol class="steps"><li><h3>Send a request</h3><p>Your Telegram or WhatsApp is enough. We reply within 4 hours.</p></li><li><h3>Approve the style</h3><p>We agree formats, tone and scripts with you. Then we start.</p></li><li><h3>We go live</h3><p>After 10 days of preparation: ~34 posts a day, views per video in your dashboard.</p></li></ol>
 <a class="btn ink lg" href="#start" data-open>I want 5M+ views on my product</a>
 </div>
 <div class="dash" aria-label="Sample dashboard">
@@ -131,10 +131,13 @@
 <input type="range" id="pR" min="1000" max="10000" step="500" value="1000">
 <div class="sl-f"><span id="pMin">1,000</span><span>The more videos, the cheaper each one</span><span id="pMax">10,000</span></div></div>
 <div class="seg term" role="radiogroup" aria-label="Payment"><label><input type="radio" name="pt" value="1" checked><span>Monthly</span></label><label><input type="radio" name="pt" value="3"><span>3 months up front <em id="pPct">−15%</em></span></label></div>
+<p class="seg-l" id="cphl">Phones for posting</p>
+<div class="seg term" role="radiogroup" aria-labelledby="cphl"><label><input type="radio" name="ph" value="1" checked><span>Physical phones</span></label><label><input type="radio" name="ph" value="0"><span>No physical phones</span></label></div>
+<p class="cpn" id="pNo" hidden>Without physical phones you pay for the videos only. We agree on how to post them on the call. The 5M+ guarantee applies with our phones.</p>
 <div class="tmr" id="tmr"><p>15% off for 3 months up front, until December 25</p><p class="clk" role="timer" id="clk"></p></div>
-<dl class="bill"><div><dt><span id="pL">1,000 AI UGC</span> × <span id="pP">$5</span><em id="pO" hidden></em></dt><dd id="pV">$5,000</dd></div><div><dt>Phones and accounts<em>Depends on how much traffic you need: more accounts, more reach.</em></dt><dd>from $1,000</dd></div><div id="p3r" hidden><dt>3 months up front</dt><dd id="p3v"></dd></div></dl>
+<dl class="bill"><div><dt><span id="pL">1,000 AI UGC</span> × <span id="pP">$5</span><em id="pO" hidden></em></dt><dd id="pV">$5,000</dd></div><div id="pPh"><dt>Phones and accounts<em>Depends on how much traffic you need: more accounts, more reach.</em></dt><dd>from $1,000</dd></div><div id="p3r" hidden><dt>3 months up front</dt><dd id="p3v"></dd></div></dl>
 <p class="ptot" id="pT" hidden></p>
-<p class="pinc">Included: scripts, generation, editing, daily posting, dashboard, full rights to every video.</p></div>
+<p class="pinc" id="pIn">Included: scripts, generation, editing, daily posting, dashboard, full rights to every video.</p></div>
 <div class="side"><div class="risk"><h3>All the risk is on us</h3><ul><li>5M+ views a month on 1,000 videos, or we work free until you get there</li><li>Only formats that already get views</li><li>We agree on the format with you before we start</li><li>Account banned? Replaced at our cost</li><li>Full refund up to 14 days after the first post</li><li>No minimum term</li><li>Every account handed to you alive</li></ul><a class="btn lime lg" href="#start" data-open>I want 5M+ views on my product</a></div>
 <p class="fit"><b>Not the cheapest, on purpose.</b> We work for quality and quantity. If this price is too high for you, we fully respect that. We are just not the right fit.</p></div>
 </div></section>
@@ -149,15 +152,18 @@
 <details class="acc" open><summary><h3>Who is it for?</h3></summary><p>Anyone who sells something people want:</p><p class="for"><a href="/tiktok-shop/">TikTok Shop</a><a href="/ecommerce-traffic/">E-commerce</a><a href="/personal-brand/">Personal brands</a><a href="/apps-igaming/">Apps and games</a><a href="/music/">Music</a></p></details>
 </div></div></section>
 <section class="final" id="go"><div class="w final-in">
-<div><h2 class="h2">Send a link. Get a plan for 5M+ views on your product.</h2><p class="zp">Formats, accounts, views and price within 4 hours. No obligation.</p><ul class="ticks"><li>5M+ views a month on 1,000 videos, or we work free until you get there</li><li>Only formats that already get views</li><li>Full refund up to 14 days after the first post</li></ul></div>
+<div><h2 class="h2">Write to us. Get a plan for 5M+ views on your product.</h2><p class="zp">Formats, accounts, views and price within 4 hours. No obligation.</p><ul class="ticks"><li>5M+ views a month on 1,000 videos, or we work free until you get there</li><li>Only formats that already get views</li><li>Full refund up to 14 days after the first post</li></ul></div>
 <form class="lead" id="start" data-lead="final" novalidate>
 <p class="fh">Your plan for 5M+ views a month</p>
-<label for="lp2">Link to your product</label>
-<input id="lp2" name="brand" inputmode="url" autocomplete="url" placeholder="https://yourshop.com/product">
-<label for="lc2">Your Telegram or phone</label>
+<label for="lc2">Your Telegram or WhatsApp</label>
 <input id="lc2" name="contact" autocomplete="tel" placeholder="@username or +1 555 000 0000" required>
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-<p class="err" hidden>Enter a Telegram @username or a phone number.</p>
+<p class="err" hidden>Enter your Telegram @username or WhatsApp number.</p>
+<label for="lm2">What do you need? <i>optional</i></label>
+<textarea id="lm2" name="message" rows="3" maxlength="280" placeholder="What you sell, which country, when to start"></textarea>
+<fieldset class="fph"><legend>Phones for posting <i>optional</i></legend><div><label><input type="radio" name="phones" value="yes"><span>Physical, from $1,000/mo</span></label><label><input type="radio" name="phones" value="no"><span>No physical phones</span></label></div></fieldset>
+<label for="lp2">Link to your product <i>optional</i></label>
+<input id="lp2" name="brand" inputmode="url" autocomplete="url" maxlength="120" placeholder="yourshop.com">
 <button class="btn lime" type="submit">I want 5M+ views on my product</button>
 <p class="note">Reply within 4 hours. No card. No obligation.</p>
 
@@ -174,15 +180,18 @@
 </div></footer>
 <dialog class="dlg" id="dlg" aria-label="Your plan for 5M+ views a month"><button class="x" type="button" aria-label="Close">×</button><form class="lead" id="lead-d" data-lead="hero" novalidate>
 <p class="fh">Your plan for 5M+ views a month</p>
-<label for="lp1">Link to your product</label>
-<input id="lp1" name="brand" inputmode="url" autocomplete="url" placeholder="https://yourshop.com/product">
-<label for="lc1">Your Telegram or phone</label>
+<label for="lc1">Your Telegram or WhatsApp</label>
 <input id="lc1" name="contact" autocomplete="tel" placeholder="@username or +1 555 000 0000" required>
 <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-<p class="err" hidden>Enter a Telegram @username or a phone number.</p>
+<p class="err" hidden>Enter your Telegram @username or WhatsApp number.</p>
+<label for="lm1">What do you need? <i>optional</i></label>
+<textarea id="lm1" name="message" rows="3" maxlength="280" placeholder="What you sell, which country, when to start"></textarea>
+<fieldset class="fph"><legend>Phones for posting <i>optional</i></legend><div><label><input type="radio" name="phones" value="yes"><span>Physical, from $1,000/mo</span></label><label><input type="radio" name="phones" value="no"><span>No physical phones</span></label></div></fieldset>
+<label for="lp1">Link to your product <i>optional</i></label>
+<input id="lp1" name="brand" inputmode="url" autocomplete="url" maxlength="120" placeholder="yourshop.com">
 <button class="btn lime" type="submit">I want 5M+ views on my product</button>
 <p class="note">Reply within 4 hours. No card. No obligation.</p>
-<div class="nx"><p>What happens next</p><ol><li>Within 4 hours we message you on Telegram</li><li>We work out formats, accounts, views and price for your product</li><li>15-min call: we pick formats that already get views</li></ol></div>
+<div class="nx"><p>What happens next</p><ol><li>Within 4 hours we message you on Telegram or WhatsApp</li><li>We work out formats, accounts, views and price for your product</li><li>15-min call: we pick formats that already get views</li></ol></div>
 <p class="msg" role="status" aria-live="polite"></p>
 <p class="falt">or write us: <a href="https://t.me/lowerhop" target="_blank" rel="noopener">Telegram</a> <a href="https://wa.me/971523307170" target="_blank" rel="noopener">WhatsApp</a></p>
 </form></dialog>
@@ -196,7 +205,7 @@
 <dialog class="dlg fd" id="f-toon" aria-labelledby="ft-toon"><button class="x" type="button" aria-label="Close">×</button><div class="fd-in"><div class="fd-v" data-show="c16,c18,c20,c23,c24,c26"><video class="on" muted loop playsinline preload="none" poster="/assets/videos/c16.jpg"></video><video muted loop playsinline preload="none"></video><div class="fd-s" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="fd-nx" type="button" aria-label="Next clip"></button></div><div class="fd-t"><h2 id="ft-toon">Cartoon</h2><p class="fd-l">3D characters, a short story, your product in the middle of it. People watch a cartoon, not an ad.</p><h3>Why people watch</h3><p>It breaks banner blindness: a bright character stands out among talking faces. And a story makes you wait for the ending.</p><h3>“Isn't it for kids?”</h3><p>No. Work, money, relationships: the plots are grown-up, only the look is animated.</p><h3>Who it fits</h3><p>Apps, games, services, brands that want their own recurring character.</p><h3>“Will it sell?”</h3><p>The product takes part in the plot and solves the hero's problem. Viewers see what it is for without a sales pitch.</p><p class="fd-p">$50 a video from 200 a month, cheaper in volume</p><a class="btn lime lg" href="#start" data-open>I want 5M+ views on my product</a><p class="fd-n">The clip shown is a market example. Yours will be about your product.</p></div></div></dialog>
 <a class="mbar btn lime off" href="#start" data-open>I want 5M+ views</a>
 <script type="application/json" id="lm">{"ok":"Thanks! We will message you at {c} within 4 hours.","fail":"Could not send. Message us on Telegram @lowerhop.","lang":"en","p":{"u":"AI UGC","p":"PS2 style","c":"Cartoon","off":"{p}% volume discount","tot":"To pay now for 3 months: from {t}. You save {s}.","d":["d","h","m","s"]}}</script>
-<script src="/assets/js/v12.js?v=190" defer></script>
+<script src="/assets/js/v12.js?v=191" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6XCQYSRX3K"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-6XCQYSRX3K");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;if(a.href.indexOf("t.me/")>-1)gtag("event","contact_telegram",{link_url:a.href});if(a.href.indexOf("wa.me/")>-1)gtag("event","contact_whatsapp",{link_url:a.href});});</script>
 </body>
