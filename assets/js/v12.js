@@ -57,7 +57,7 @@
   var bar = document.querySelector('.mbar'), vis = new Set();
   if (bar && 'IntersectionObserver' in window) {
     var o = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); }); bar.classList.toggle('off', vis.size > 0); });
-    document.querySelectorAll('.acts, #start').forEach(function (x) { o.observe(x); });
+    document.querySelectorAll('.acts, .risk .btn, #start, .ft').forEach(function (x) { o.observe(x); });
   }
 })();
 // v13: hero phones swap clips one phone at a time
@@ -149,4 +149,14 @@
   // browsers restore form state on reload: start from what is checked
   var a = document.querySelector('[name=pf]'), b = document.querySelector('[name=pt]'); a.checked = b.checked = true; R.value = 1000;
   draw(); tick();
+})();
+
+// v19: phone layout. Long lists fold, one tap opens; on wide screens they are always open
+(function () {
+  var mq = matchMedia('(max-width:600px)'), acc = [].slice.call(document.querySelectorAll('details.acc'));
+  function set() { acc.forEach(function (d) { d.open = !mq.matches || d === d.parentNode.querySelector('details.acc'); }); }
+  set(); (mq.addEventListener ? mq.addEventListener('change', set) : mq.addListener(set));
+  acc.forEach(function (d) { var s = d.querySelector('summary'); s.addEventListener('click', function (e) { if (!mq.matches) e.preventDefault(); }); });
+  var b = document.querySelector('.tmore'), t = document.querySelector('.tbl');
+  if (b) b.addEventListener('click', function () { t.classList.add('all'); b.setAttribute('aria-expanded', 'true'); b.hidden = true; });
 })();

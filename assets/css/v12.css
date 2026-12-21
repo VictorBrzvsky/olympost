@@ -521,3 +521,91 @@ h1{text-wrap:wrap}
 @media (min-width:981px){.hero>.hero-in{display:grid}}
 @media (min-width:981px){.phcap{left:0;right:0;bottom:auto;top:calc(100% - 8px)}}
 @media (min-width:981px) and (max-width:1200px){.phones{height:420px;min-height:0}}
+
+/* v19: accordions + phone layout */
+details.acc>summary{list-style:none;cursor:default}
+details.acc>summary::-webkit-details-marker{display:none}
+.faq>details{padding:24px 0;border-bottom:1px solid var(--line)}
+.tmore{display:none}
+.tmore[hidden]{display:none!important}
+@media (min-width:601px){details.obj::details-content{display:contents}}
+@media (min-width:981px){details.obj>summary{grid-column:span 5}details.obj>p{grid-column:span 7}}
+@media (max-width:600px){
+body{padding-bottom:0}.ft{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.w{padding:0 20px}
+.sec,.final{padding:56px 0}.qual{padding-top:56px}.truth{padding:56px 0}
+.h2{font-size:clamp(28px,8vw,33px);line-height:1.1;margin-bottom:24px}
+.ts{font-size:clamp(28px,8vw,33px)}
+.hd-in{height:54px}:root{--hd:54px}
+.lang a{padding:7px 9px}
+
+/* first screen: what it is, what it looks like, one button */
+.hero{min-height:0;border-bottom:0}
+.hero>.w,.hero-in{display:flex;flex-direction:column;gap:0}
+.hero-t{display:contents}
+h1{order:1;margin-top:20px;font-size:clamp(33px,10.1vw,44px);line-height:1.04;max-width:none}
+:lang(ru) h1{font-size:clamp(28px,8.9vw,38px);line-height:1.08}
+h1 .a{display:block}
+:lang(ru) h1 .a{display:inline}
+.hero .sub{order:2;margin-top:12px;font-size:16px;line-height:1.45;max-width:none}
+.phones{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:auto;min-height:0;margin:18px 0 0;width:100%;flex:none}
+.phones:before,.phcap{display:none}
+.ph,.ph.ph-l,.ph.ph-c,.ph.ph-r{position:relative;inset:auto;transform:none;height:auto;width:auto;aspect-ratio:9/15;border-radius:14px;padding:0;background:none;box-shadow:none}
+.ph .scr{border-radius:14px}
+.ph .tag,.ph.ph-r .tag{left:4px;right:4px;top:auto;bottom:4px;width:auto;min-width:0;text-align:center;font-size:clamp(10.5px,3vw,12px);line-height:1.2;padding:5px 2px;border-radius:8px}
+.acts{order:4;margin-top:16px;gap:0}
+.acts .btn{min-height:56px;padding:12px;font-size:17px}
+.acts .tlink{display:none}
+.hproof{order:5;margin-top:10px;font-size:14px;line-height:1.4;text-align:center;max-width:none}
+.gv{order:6;margin:20px 0 40px;padding:14px 16px;border:0;border-radius:12px;background:var(--stone);font-size:16px;line-height:1.45;max-width:none}
+
+/* the math: three aligned lines instead of a broken row */
+.eq{padding:40px 0}
+.eq-row{display:block}
+.eq-row>i{display:none}
+.eq-row>div,.eq-row>.res{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:14px;width:auto;margin:0;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
+.eq b,.eq .res b{font-size:clamp(34px,10vw,40px);min-width:4.1em;white-space:nowrap}
+.eq span,.eq .res span{margin:0;font-size:16px;line-height:1.3;max-width:none}
+
+/* folding lists */
+details.acc>summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:60px;padding:14px 0}
+details.acc>summary:after{content:"";width:12px;height:12px;justify-self:center;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(45deg);transition:transform .15s}
+details.acc[open]>summary:after{transform:translateY(3px) rotate(225deg)}
+.obj,.faq>details{display:block;padding:0}
+.obj h3,.faq h3{font-size:20px;line-height:1.25;margin:0}
+details.acc>p{padding-bottom:18px;max-width:none}
+details.acc>p.for{padding-bottom:18px;margin-top:-6px}
+
+/* formats: clips run to the screen edge, two and a peek */
+.fmt{padding:28px 0;gap:16px}
+.fmt:first-of-type{padding-top:24px}
+.fmt-h h3{font-size:24px}.pt{margin:4px 0 6px}
+.row{margin:0 -20px;padding:0 20px;scroll-padding:0 20px;grid-auto-columns:43%;gap:10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.kg{gap:24px}
+
+/* the sample dashboard repeats the clips above, so a phone skips it */
+.dash{display:none}
+.steps{margin-bottom:12px}
+.steps li{padding-bottom:22px}
+.how-l .btn{display:none}
+
+/* compare: our answer first, the rest on demand */
+.tbl .tr{grid-template-columns:1fr 1fr;padding:16px 0;gap:4px 16px}
+.tr>b{font-size:16px;font-weight:400;color:var(--mut)}
+.tr .us{background:none;padding:0;font-size:17px}
+.tr .us:before{display:none!important}
+.tbl:not(.all) .tr>span:not(.us){display:none}
+.tbl.all .tr{gap:10px 16px}
+.tbl.all .tr>b{font-size:17px;font-weight:600;color:var(--ink)}
+.tbl.all .us{background:#fff;padding:10px 14px}
+.tmore{display:flex;width:100%;height:auto;min-height:48px;white-space:normal;padding:12px 16px;line-height:1.25}
+
+.risk{padding:24px 20px}
+.zp{font-size:17px}.final .ticks{display:none}
+/* sticky button sits on its own bar, text no longer runs under it */
+.mbar{left:20px;right:20px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:52px;height:52px;padding:0 16px;box-shadow:none}
+.mbar:before{content:"";position:absolute;z-index:-1;left:-20px;right:-20px;top:-12px;bottom:calc(-12px - env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.mbar:after{content:"";position:absolute;z-index:-1;inset:0;border-radius:10px;background:var(--lime)}
+.mbar.off{transform:translateY(calc(100% + 60px))}
+}
