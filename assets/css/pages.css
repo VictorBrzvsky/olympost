@@ -1,0 +1,27 @@
+/* partners and legal pages */
+.pt{margin:0 clamp(8px,1.4vw,20px);border-radius:clamp(30px,4vw,60px);padding:clamp(56px,7vw,120px) 0 clamp(56px,7vw,110px)}
+.pt{background:var(--lamp)}.pt h1{max-width:14em}.pt .w>div{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-top:clamp(36px,4.4vw,72px)}
+.half{display:grid;grid-template-columns:7fr 5fr;gap:clamp(32px,6vw,112px);align-items:end}
+.pt h1{font-size:clamp(36px,5.4vw,92px)}
+.pt p{font-size:clamp(17px,1.4vw,21px);max-width:28em}
+.pt .btn{flex:none}
+.sec{padding:var(--sec) 0}
+.sec h2+*{margin-top:clamp(36px,4vw,64px)}
+.half{align-items:start}
+.half h3{margin-bottom:12px}.half p{font-size:clamp(17px,1.4vw,21px);max-width:30em}.half p+p{margin-top:14px;color:var(--steel)}
+.half.eq{grid-template-columns:1fr 1fr}
+.sums{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(28px,4vw,72px);align-items:end}
+.sums b{display:block;font-weight:850;letter-spacing:-.065em;line-height:.95;color:var(--lac);margin-bottom:18px;white-space:nowrap}
+.sums div:nth-child(1) b{font-size:clamp(64px,9vw,152px)}.sums div:nth-child(n+2) b{font-size:clamp(40px,4.4vw,72px)}
+.sums p{font-size:clamp(17px,1.4vw,21px);max-width:20em}.sums small{font-size:.42em;letter-spacing:-.02em}
+.sec .fine{margin-top:36px}
+.who{font-size:clamp(24px,3.2vw,52px);line-height:1.15;letter-spacing:-.035em;font-weight:760;max-width:22em}
+.apply{margin:0 clamp(8px,1.4vw,20px) clamp(8px,1.4vw,20px);border-radius:clamp(30px,4vw,60px);padding:clamp(56px,6.6vw,110px) 0}.apply form{background:#fff;color:var(--deep);border-radius:36px;padding:clamp(20px,2.4vw,34px)}.apply .w{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,112px)}
+.apply .sub{font-size:clamp(17px,1.4vw,21px);max-width:26em;margin-top:28px;color:var(--blush)}
+.legal{padding:clamp(56px,6vw,104px) 0 var(--sec)}
+.legal h1{font-size:clamp(36px,4.7vw,80px)}@media (max-width:600px){.legal h1{font-size:clamp(23px,8vw,44px)}}
+.legal .upd{margin:16px 0 clamp(40px,5vw,80px);color:var(--steel)}
+.legal section{display:grid;grid-template-columns:4fr 8fr;gap:8px 40px;margin-bottom:clamp(32px,3vw,48px)}
+.legal h2{font-size:clamp(20px,1.55vw,24px);line-height:1.3;font-weight:760;letter-spacing:-.03em}
+.legal section p{max-width:38em}
+@media (max-width:900px){.pt .w>div{flex-direction:column;align-items:flex-start}.half,.half.eq,.sums,.apply .w,.legal section{grid-template-columns:minmax(0,1fr)}.pt .btn{width:100%}}

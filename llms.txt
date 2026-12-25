@@ -1,57 +1,56 @@
 # Olympost
 
-> Olympost is a done-for-you AI UGC video agency. We make ultra-realistic AI UGC videos about your product and post them every day on TikTok, Instagram Reels and YouTube Shorts from accounts on real phones. $5 per video, from 1,000 videos a month. 5M+ views a month, or we keep working free until you get there.
+> Olympost sells AI UGC video software for $10,000, one payment, with the full source code. The software writes the script, makes the video with voice, edits it and redoes the bad scenes it finds. A second of video costs from $0.009. For businesses that don't want software, Olympost also makes and posts the videos for them: $4 per AI UGC video, from 1,000 videos a month.
 
-## What it does
-- Generates short AI UGC videos about your product in any language: product in hand, unboxing, talking head, reactions, trends.
-- Uses formats that are already getting views and remakes them for your product.
-- Edits and posts them every day on TikTok, Instagram Reels and YouTube Shorts.
-- Every account runs on a real phone, so views, likes and comments read as human actions. Options: your own phone farm (we help you buy and set up the phones) or a third-party phone farm for an extra fee.
-- Tracking link or promo code on every account: sales, clicks or sign-ups per video. Dashboard with every video, post and view.
-- Every video belongs to the client. Blocked accounts are replaced right away. If a client leaves, the accounts go with them.
+## The software (https://olympost.co/)
+- You write a few lines about the product. The software writes the script, makes the video with voice, edits it (cuts, captions, music) and checks it: bad scenes get redone.
+- Already trained on AI UGC and product ads. Other styles (cartoons, PS2, a client's own characters) are trained on request; the buyer pays the generation, about $1,000 for a cartoon style.
+- Price per second of video, paid by the buyer straight to the video generation service, nothing added on top: Seedance 2.5 $0.03, HappyWan $0.02–0.03, Gemini Omni 1.2 Flash $0.009, Muse Video 2 $0.009. Prices as of December 2026, they can change.
+- $10,000 once, in crypto. No subscription, no fee per video, no limits on videos or clients.
+- Included: the full source code right after payment with the right to resell it, setup within 5 days, a walkthrough of how everything works, 12 months of support (for direct buyers only), your brand and separate client accounts.
+- Paid separately: generation; phones and accounts if you want posting (about $60 a month per rented phone, or your own).
+- Refund: full refund within 14 days of getting access, until you take the source code or make your first video.
+- Before paying, the software makes a video about your product live on a 30-minute call.
 
-## Price
-- $5 per video: generation, editing and posting included. From 1,000 videos a month ($5,000). No upper limit.
-- PS2 style and cartoon videos: $50 each, from 200 a month. Price per video goes down with volume (up to 15%).
-- Phones and accounts: from $1,000 a month.
-- 3 months paid up front: 15% off until December 25, 2026, then 10%.
-- No minimum term. Full refund up to 14 days after the first post.
-- Launch after 10 days of preparation.
+## Done-for-you views (https://olympost.co/views/)
+- Ultra-realistic AI UGC videos about your product, posted every day on TikTok, Instagram Reels and YouTube Shorts from accounts on real phones.
+- $4 per AI UGC video: script, video, editing, quality check and posting included. From 1,000 videos a month ($4,000). Price per video goes down with volume (up to 15%).
+- Phones and accounts: from $1,000 a month. From $5,000 a month in total.
+- PS2 style and cartoon videos: $50 each, from 200 a month.
+- 5M+ views a month on 1,000 AI UGC videos, or we keep working free until you get there. The guarantee covers AI UGC from 1,000 videos a month.
+- Accounts live on real phones, which lowers the risk. If one gets banned, we replace it at our cost. When we finish, every account is yours.
+- No minimum term. Full refund up to 14 days after the first post. Launch after 10 days of preparation.
 
-## How it works
+## How the service works
 1. 30-minute call: we pick formats that work in your niche and agree on content type, style, tone of voice, geo, languages and stop-words.
 2. You approve the format, style, tone and scripts.
 3. 10 days of preparation: formats, scripts, accounts, checks.
 4. Videos go out every day.
 
 ## Who it is for
-- TikTok Shop sellers and affiliates: daily product videos that drive viewers to the shop and grow GMV.
-- E-commerce brands and marketplace sellers: external traffic to Shopify, Amazon, Wildberries, Ozon or your own site.
-- Personal brands, experts, coaches and online courses: videos about you and your course that lead to your profile, channel or course page.
-- Music artists and labels: your track in 1,000+ short videos a month (trends, lifestyle, reactions, song snippets), link to the release.
-- Traffic arbitrage and CPA teams: organic short-form traffic (UBT) at volume, tracking link or postback on every account.
-- Teams running account networks: mass posting from accounts on real phones (own phone farm or third-party).
-- Mobile apps and iGaming: installs, registrations and deposits per video.
-- Creators and creator agencies (OFM): fans sent to the profile, AI influencer and faceless videos.
+- Creators and agencies who make videos for clients: the software, with their own price per video.
+- TikTok Shop sellers and affiliates, e-commerce brands and marketplace sellers, personal brands and online courses, music artists and labels, traffic arbitrage and CPA teams, teams running account networks, mobile apps and iGaming, creator agencies: done-for-you views.
 
 ## Search terms people use for this
-AI UGC, AI UGC agency, TikTok Shop traffic, TikTok Shop affiliate videos, e-commerce traffic, Shopify traffic, marketplace traffic, organic TikTok traffic, traffic arbitrage, UBT traffic, account network, phone farm, mass posting, short-form video at scale, personal brand promotion, online course promotion, music promotion, TikTok music promotion, song promotion.
-Chinese: TikTok小店, 短视频带货, TikTok Shop 引流, 跨境电商流量, 独立站引流, TikTok 矩阵, 矩阵号, 手机农场, 批量发布, 个人品牌, 知识付费推广, 音乐推广, TikTok 音乐推广.
-Russian: УБТ трафик, трафик на TikTok Shop, трафик на маркетплейс, внешний трафик Wildberries, сетка аккаунтов, ферма телефонов, арбитраж трафика, продвижение личного бренда, продвижение онлайн-курса, продвижение музыки, продвижение трека в TikTok.
+AI UGC, AI UGC software, AI UGC video software with source code, AI video studio, AI UGC agency, TikTok Shop traffic, TikTok Shop affiliate videos, e-commerce traffic, Shopify traffic, marketplace traffic, organic TikTok traffic, traffic arbitrage, UBT traffic, account network, short-form video at scale, personal brand promotion, online course promotion, music promotion, TikTok music promotion, song promotion.
+Russian: софт для AI UGC, AI видеостудия, УБТ трафик, трафик на TikTok Shop, трафик на маркетплейс, сетка аккаунтов, арбитраж трафика, продвижение личного бренда, продвижение онлайн-курса, продвижение музыки, продвижение трека в TikTok.
 
 ## Pages
-- Home: https://olympost.co/ (中文: https://olympost.co/zh/, Русский: https://olympost.co/ru/)
-- TikTok Shop: https://olympost.co/tiktok-shop/ (TikTok Shop: https://olympost.co/zh/tiktok-shop/, TikTok Shop: https://olympost.co/ru/tiktok-shop/)
-- E-commerce traffic: https://olympost.co/ecommerce-traffic/ (电商引流: https://olympost.co/zh/ecommerce-traffic/, Трафик для e-commerce: https://olympost.co/ru/ecommerce-traffic/)
-- Personal brand: https://olympost.co/personal-brand/ (个人品牌: https://olympost.co/zh/personal-brand/, Личный бренд: https://olympost.co/ru/personal-brand/)
-- Traffic arbitrage: https://olympost.co/traffic-arbitrage/ (流量投放: https://olympost.co/zh/traffic-arbitrage/, Арбитраж трафика: https://olympost.co/ru/traffic-arbitrage/)
-- Account networks: https://olympost.co/account-network/ (账号矩阵: https://olympost.co/zh/account-network/, Сетки аккаунтов: https://olympost.co/ru/account-network/)
-- Apps and iGaming: https://olympost.co/apps-igaming/ (App 与 iGaming: https://olympost.co/zh/apps-igaming/, Приложения и iGaming: https://olympost.co/ru/apps-igaming/)
-- Music promotion: https://olympost.co/music/ (音乐推广: https://olympost.co/zh/music/, Продвижение музыки: https://olympost.co/ru/music/)
-- Creators and agencies: https://olympost.co/creator-agencies/ (创作者与经纪公司: https://olympost.co/zh/creator-agencies/, Креаторы и агентства: https://olympost.co/ru/creator-agencies/)
+- Software: https://olympost.co/ (Русский: https://olympost.co/ru/)
+- Done-for-you views: https://olympost.co/views/ (Русский: https://olympost.co/ru/views/)
+- TikTok Shop: https://olympost.co/tiktok-shop/ (https://olympost.co/ru/tiktok-shop/)
+- E-commerce traffic: https://olympost.co/ecommerce-traffic/ (https://olympost.co/ru/ecommerce-traffic/)
+- Personal brand: https://olympost.co/personal-brand/ (https://olympost.co/ru/personal-brand/)
+- Traffic arbitrage: https://olympost.co/traffic-arbitrage/ (https://olympost.co/ru/traffic-arbitrage/)
+- Account networks: https://olympost.co/account-network/ (https://olympost.co/ru/account-network/)
+- Apps and iGaming: https://olympost.co/apps-igaming/ (https://olympost.co/ru/apps-igaming/)
+- Music promotion: https://olympost.co/music/ (https://olympost.co/ru/music/)
+- Creators and agencies: https://olympost.co/creator-agencies/ (https://olympost.co/ru/creator-agencies/)
+- Partners, 20% of every payment: https://olympost.co/partners/ (https://olympost.co/ru/partners/)
+- Blog: https://olympost.co/blog/
 
 ## Languages
-Site in English (default), Chinese (https://olympost.co/zh/) and Russian (https://olympost.co/ru/).
+English (default) and Russian (https://olympost.co/ru/).
 
 ## Contact
 Telegram @lowerhop · WhatsApp +971 52 330 7170 · https://olympost.co/

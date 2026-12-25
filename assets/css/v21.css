@@ -1,0 +1,80 @@
+/* v21 layer for /views/: the same system as the software page. Navy, white, one orange. No glow, no tilt, no ticks. */
+:root{--ink:#0a1230;--stone:#f4f5f7;--mut:#576072;--line:#dde1e7;--lime:#ff7a3d;--el:#0f86ee;--el2:#0f86ee;--hd:72px}
+body{font-size:18px;line-height:28px;color:var(--ink)}
+a{color:var(--el)}
+.nav a,.lang a,.logo,.btn,.ft a,.clip a,.cov,.for a{color:inherit}
+:focus-visible{outline:2px solid var(--el);outline-offset:3px}
+.w{max-width:1248px;padding:0 24px}
+h1{font-size:68px!important;line-height:70px!important;letter-spacing:-.01em!important}
+.h2{font-size:44px;line-height:48px;letter-spacing:-.01em;max-width:900px}
+h3{font-size:21px;line-height:32px}
+.sub,.kp,.zp{font-size:21px;line-height:32px;max-width:640px}
+.mut,.note,.hproof,.phcap,small{font-size:14px;line-height:20px}
+
+/* buttons: one orange, 56px */
+.btn{border-radius:10px;font-size:18px}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:none}
+.btn.lime:hover{background:#ff8b55}
+.btn.lime.xl,.btn.lime.lg,form .btn.lime{height:56px;padding:0 28px;font-size:18px}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.line{border-radius:10px}
+
+/* header: navy bar, Software · Get views · Blog */
+.hd{background:var(--ink);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{color:#fff;font-size:21px;gap:0}
+.logo i{display:none}
+.nav{margin:0 auto 0 8px;gap:28px}
+.nav a{color:#b8c0d4;font-size:14px;line-height:20px;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff}
+.nav a[aria-current]{color:#fff;border-bottom-color:#fff}
+.hd .lang a{color:#b8c0d4;background:none}
+.hd .lang a[aria-current]{color:#fff;background:none;font-weight:600}
+.hd .btn.ink{background:transparent;border:1px solid rgba(255,255,255,.14);color:#fff;height:40px;font-size:14px}
+.hd .btn.ink:hover{border-color:#fff}
+
+/* hero: one large clip, no phones, no glow */
+.hero{border-bottom:1px solid var(--line)}
+.hero .kick{font-size:14px;line-height:20px;color:var(--mut);letter-spacing:0;text-transform:none}
+.hero h1 .a{color:inherit}
+.gv{border-left:2px solid var(--ink);font-size:14px;line-height:20px}
+.soft{display:inline-block;margin-top:20px;font-size:18px;line-height:28px;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(10,18,48,.35);text-underline-offset:3px}
+.soft:hover{text-decoration-color:var(--ink)}
+.one{position:relative;margin:0;grid-column:span 5;justify-self:end;align-self:center;width:min(380px,100%)}
+.one video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--stone)}
+.snd{position:absolute;right:12px;bottom:12px;height:32px;padding:0 12px;border-radius:10px;border:0;background:rgba(10,18,48,.7);color:#fff;font:600 14px/1 "Golos Text",system-ui,sans-serif;cursor:pointer}
+.snd[aria-pressed=true]{background:#fff;color:var(--ink)}
+
+/* bands: navy instead of glow and lime */
+.eq,.truth,.final{background:var(--ink);background-image:none;color:#fff}
+.truth .tk,.truth .ts,.truth .tr2{color:#fff}
+.eq .res b{color:var(--lime)}
+.clip figcaption b{color:#fff}
+.risk li:first-child{color:#fff}
+.risk li{padding-left:0}
+.risk li:before,.ticks li:before{display:none}
+.ticks li{padding-left:0}
+#pG small{display:block;margin-top:4px;font-weight:400;color:#b8c0d4}
+.inc{font-size:14px;line-height:20px;color:var(--mut);margin-top:6px}
+.seg em{background:var(--ink);color:#fff}
+.sl input::-webkit-slider-thumb{box-shadow:none}
+.mbar{box-shadow:none}
+.dlg,.fd{border-radius:16px}
+.tbl .us{color:var(--ink)}
+
+@media (max-width:900px){
+  body{font-size:17px;line-height:26px}
+  h1{font-size:38px!important;line-height:40px!important}
+  .h2{font-size:30px;line-height:33px}
+  .sub,.kp,.zp{font-size:18px;line-height:28px}
+  .soft{font-size:17px;line-height:26px}
+  .one{order:3;align-self:center;width:min(280px,64vw);margin:8px auto 40px}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  .nav{display:flex;order:3;width:100%;margin:0;gap:20px;overflow-x:auto;white-space:nowrap}
+  .hd-in{flex-wrap:wrap;height:auto;padding-top:12px;gap:0 16px}
+  .hd .logo{margin-right:auto}
+  .hd .btn.ink{display:none}
+  .nav a{padding:8px 0 10px}
+}
+.tile p.pd{color:var(--mut)}

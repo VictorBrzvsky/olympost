@@ -1,7 +1,29 @@
 (function () {
+  var KEEP = /^(ref|utm_[a-z]+|gclid|fbclid|ttclid)$/;
+  window.__tags = function () {
+    var q = {}, s = '';
+    try { s = sessionStorage.getItem('olp_q') || ''; } catch (e) {}
+    new URLSearchParams(s).forEach(function (v, k) { q[k] = v; });
+    new URLSearchParams(location.search).forEach(function (v, k) { if (KEEP.test(k)) q[k] = v.slice(0, 80); });
+    var str = new URLSearchParams(q).toString();
+    try { if (str) sessionStorage.setItem('olp_q', str); } catch (e) {}
+    return q;
+  };
+  var q = window.__tags(), str = new URLSearchParams(q).toString();
+  if (str) document.querySelectorAll('a[data-keep]').forEach(function (a) {
+    var u = new URL(a.getAttribute('href'), location.href), h = u.hash; u.hash = '';
+    Object.keys(q).forEach(function (k) { u.searchParams.set(k, q[k]); });
+    a.href = u.toString() + h;
+  });
+  document.querySelectorAll('.snd').forEach(function (b) {
+    b.addEventListener('click', function () { var v = b.parentNode.querySelector('video'); v.muted = !v.muted; b.setAttribute('aria-pressed', String(!v.muted)); if (!v.muted) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
+  });
+})();
+(function () {
   var ENDPOINT = 'https://olympost-leads.victorpsycho7.workers.dev';
   var M = JSON.parse(document.getElementById('lm').textContent);
   function parseContact(raw) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw.trim())) return raw.trim().toLowerCase();
     var v = raw.trim().replace(/^(https?:\/\/)?(www\.)?((t|telegram|wa)\.me)\//i, '').replace(/[/?#].*$/, '');
     var d = v.replace(/[\s().+-]/g, '');
     if (/^\d{7,15}$/.test(d)) return '+' + d;
@@ -18,11 +40,12 @@
       if (!pc) { c.focus(); return; }
       if (hp && hp.value) return;
       btn.disabled = true; msg.textContent = ''; msg.className = 'msg';
-      var lead = { contact: pc, brand: br.value.trim().slice(0, 120), message: tx.value.trim().slice(0, 280), phones: ph ? ph.value : '', calc: window.__calc || '', source: 'site-' + form.dataset.lead, lang: M.lang };
+      var tg = window.__tags ? window.__tags() : {}, utm = Object.keys(tg).filter(function (k) { return k !== 'ref'; }).map(function (k) { return k + '=' + tg[k]; }).join(' ');
+      var lead = { tag: 'VIEWS', ref: tg.ref || '', utm: utm, contact: pc, brand: br.value.trim().slice(0, 120), message: tx.value.trim().slice(0, 280), phones: ph ? ph.value : '', calc: window.__calc || '', source: 'site-' + form.dataset.lead, lang: M.lang };
       var post = function (b) { return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) }); };
       // the lead relay in Cloudflare may still be the old version: it rejects "site-*" with 400 and accepts only "partner"
       var old = function () {
-        return post({ source: 'partner', name: 'КЛИЕНТ С САЙТА (не партнёр)', contact: pc, lang: M.lang, access: [
+        return post({ source: 'partner', name: 'VIEWS · клиент с сайта (не партнёр)', contact: pc, ref: lead.ref, lang: M.lang, access: ['VIEWS', utm && 'Метки: ' + utm,
           lead.phones && 'Телефоны: ' + (lead.phones === 'yes' ? 'физические' : 'без физических'), lead.calc && 'Расчёт: ' + lead.calc,
           lead.brand && 'Продукт: ' + lead.brand, lead.message && 'Что нужно: ' + lead.message].filter(Boolean).join(' | ') });
       };
@@ -124,25 +147,21 @@
 (function () {
   var R = document.getElementById('pR'); if (!R) return;
   var M = JSON.parse(document.getElementById('lm').textContent), $ = function (i) { return document.getElementById(i); };
-  var U = { base: 5, min: 1000, max: 10000, step: 500, off: [[1000, 0], [2000, 3], [3000, 5], [5000, 9], [7500, 12], [10000, 15]] };
+  var U = { base: 4, min: 1000, max: 10000, step: 500, off: [[1000, 0], [2000, 3], [3000, 5], [5000, 9], [7500, 12], [10000, 15]] };
   var S = { base: 50, min: 200, max: 2000, step: 50, off: [[200, 0], [400, 3], [600, 5], [1000, 9], [1500, 12], [2000, 15]] };
-  var C = { u: U, p: S, c: S }, PHONES = 1000, END = Date.UTC(2026, 11, 26), f = 'u', term = 1, phones = 1, touched = false;
+  var C = { u: U, p: S, c: S }, PHONES = 1000, f = 'u', phones = 1, touched = false;
   var nf = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, M.lang === 'ru' ? ' ' : ','); };
   function pct(c, n) { for (var i = 1; i < c.off.length; i++) if (n <= c.off[i][0]) { var a = c.off[i - 1], b = c.off[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return c.off[c.off.length - 1][1]; }
-  function term3() { return Date.now() < END ? 15 : 10; } // after December 25 the usual 10% for 3 months stays
   function draw() {
-    var c = C[f], n = +R.value, p = pct(c, n), one = Math.round(c.base * (100 - p)) / 100, vids = Math.round(n * one), t3 = term3(), full = vids + phones * PHONES, mon = term === 3 ? Math.round(full * (100 - t3) / 100) : full;
+    var c = C[f], n = +R.value, p = pct(c, n), one = Math.round(c.base * (100 - p)) / 100, vids = Math.round(n * one), mon = vids + phones * PHONES;
     R.style.setProperty('--f', (n - c.min) / (c.max - c.min) * 100 + '%');
     R.setAttribute('aria-valuetext', nf(n));
     $('pA').textContent = '$' + nf(mon); $('pN').textContent = nf(n); $('pDy').textContent = Math.ceil(n / 30);
     $('pL').textContent = nf(n) + ' ' + M.p[f]; $('pP').textContent = '$' + (one % 1 ? one.toFixed(2) : one); $('pV').textContent = '$' + nf(vids);
     $('pO').hidden = p < .5; $('pO').textContent = M.p.off.replace('{p}', Math.round(p));
-    $('p3r').hidden = $('pT').hidden = term !== 3;
-    $('p3v').textContent = '−$' + nf(full - mon);
-    $('pT').textContent = M.p.tot.replace('{t}', '$' + nf(mon * 3)).replace('{s}', '$' + nf((full - mon) * 3));
-    $('pPct').textContent = '−' + t3 + '%';
+    if ($('pG')) $('pG').hidden = f !== 'u';
     $('pPh').hidden = $('pIn').hidden = !phones; $('pNo').hidden = !!phones;
-    if (touched) window.__calc = { u: 'AI UGC', p: 'PS2', c: 'мультики' }[f] + ' ' + n + ' шт, ' + (phones ? 'от ' : '') + '$' + mon + '/мес' + (term === 3 ? ', 3 мес сразу' : '');
+    if (touched) window.__calc = { u: 'AI UGC', p: 'PS2', c: 'мультики' }[f] + ' ' + n + ' шт, ' + (phones ? 'от ' : '') + '$' + mon + '/мес';
   }
   document.getElementById('calc').addEventListener('input', function () { touched = true; }, true);
   R.addEventListener('input', draw);
@@ -153,17 +172,9 @@
   document.querySelectorAll('[name=pf]').forEach(function (r) { r.addEventListener('change', function () {
     f = r.value; var c = C[f]; R.min = c.min; R.max = c.max; R.step = c.step; R.value = c.min; $('pMin').textContent = nf(c.min); $('pMax').textContent = nf(c.max); draw();
   }); });
-  document.querySelectorAll('[name=pt]').forEach(function (r) { r.addEventListener('change', function () { term = +r.value; draw(); }); });
-  function tick() {
-    var s = Math.floor((END - Date.now()) / 1000);
-    if (s <= 0) { $('tmr').hidden = true; draw(); return; }
-    var p = function (x) { return (x < 10 ? '0' : '') + x; }, d = M.p.d;
-    $('clk').textContent = Math.floor(s / 86400) + d[0] + ' ' + p(Math.floor(s / 3600) % 24) + d[1] + ' ' + p(Math.floor(s / 60) % 60) + d[2] + ' ' + p(s % 60) + d[3];
-    setTimeout(tick, 1000);
-  }
   // browsers restore form state on reload: start from what is checked
-  var a = document.querySelector('[name=pf]'), b = document.querySelector('[name=pt]'); a.checked = b.checked = document.querySelector('[name=ph]').checked = true; R.value = 1000;
-  draw(); tick();
+  var a = document.querySelector('[name=pf]'); a.checked = document.querySelector('[name=ph]').checked = true; R.value = 1000;
+  draw();
 })();
 
 // v19: phone layout. Long lists fold, one tap opens; on wide screens they are always open
